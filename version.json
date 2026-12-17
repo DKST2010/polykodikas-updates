@@ -1,9 +1,9 @@
 {
- "note": "Ενημέρωση V2.3/17-12-2026\n\nΒΕΤΑ",
- "data_at": 1797523420.2840042,
- "data_sha256": "317485997c539d5f6dff3ac24703a2a7a44e8390e43db2a3e36718e751a2fc04",
- "exe_version": "2.4",
- "exe_sha256": "8c7e25ffe6089763d0072ffca8ffc63a7880dc122528f8b0cc44bc5972647baa",
- "exe_size": 14453118,
- "made": "17.12.2026 18:03"
+ "note": "Ενημέρωση V2.5/17-12-2026\n\nΒΕΤΑ",
+ "data_at": 1797541583.5056403,
+ "data_sha256": "254c4b0544b8925837707dcf3ad9f1e40c9c9a1c87ac71859ed8323fac1ae9a0",
+ "exe_version": "2.5",
+ "exe_sha256": "86f946153e3a97ef693b229d89a3ac8d69b44ce154715c5c52bab6e87cfc5daf",
+ "exe_size": 23512551,
+ "made": "17.12.2026 23:06"
 }
