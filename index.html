@@ -17,7 +17,9 @@ header a.dl { color:#fff; background:#2e7d32; padding:7px 12px; border-radius:4p
 .bar { display:flex; gap:8px; align-items:center; padding:8px 14px; background:#fff; border-bottom:1px solid var(--line); flex-wrap:wrap; }
 .bar button, .bar select { font:inherit; font-size:14px; padding:6px 10px; border:1px solid #bfc5d2; border-radius:4px; background:#fff; cursor:pointer; }
 .bar button:hover { background:#eef2fa; }
+.bar button.has { color:#7030A0; border-color:#7030A0; font-weight:600; }
 .bar button.on { background:#7030A0; color:#fff; border-color:#7030A0; }
+.nohist { margin-top:16px; color:#7030A0; font-style:italic; }
 .bar input { font:inherit; font-size:14px; padding:6px 10px; border:1px solid #bfc5d2; border-radius:4px; min-width:200px; flex:1; max-width:420px; }
 .bar .lawname { font-weight:700; color:var(--blue); margin-right:6px; }
 main { flex:1; display:flex; min-height:0; }
@@ -141,6 +143,7 @@ function route() {
 
 function home() {
   LAW = null; CUR = -1; HITS = null;
+  $("hb").classList.remove("has");
   $("side").classList.add("hidden"); $("lawname").textContent = "";
   $("scope").value = "all";
   let h = '<div id="home"><div class="card">';
@@ -185,12 +188,12 @@ function show(i) {
   const a = LAW.arts[i];
   if (!a) { $("view").innerHTML = ""; return; }
   let h = '<div id="art">' + (a.sec ? '<div class="sec">' + esc(a.sec) + '</div>' : '') + a.h;
-  if (HIST && a.x) h += a.x;
+  if (HIST) h += a.x ? a.x : '<div class="nohist">Το άρθρο δεν έχει προηγούμενες μορφές.</div>';
   if (a.note) h += '<div class="pubnote"><b>Σημείωση</b>' + a.note + '</div>';
   h += '</div><div class="nav"><button onclick="step(-1)">◀ Προηγούμενο</button><button onclick="step(1)">Επόμενο ▶</button></div>';
   $("view").innerHTML = h; $("view").scrollTop = 0;
   $("hb").classList.toggle("on", HIST);
-  $("hb").style.visibility = a.x ? "visible" : "hidden";
+  $("hb").classList.toggle("has", !!a.x);
   if (HITS && $("q").value.trim()) mark($("art"), terms($("q").value));
   document.querySelectorAll("#list .cur").forEach(d => d.classList.remove("cur"));
   const d = document.querySelector('#list [data-i="' + i + '"]');
