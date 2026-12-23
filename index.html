@@ -53,7 +53,8 @@ main { flex:1; display:flex; min-height:0; }
 #home { max-width:900px; margin:0 auto; }
 #home .card { background:#fff; border:1px solid var(--line); border-radius:6px; padding:18px 26px; }
 #home .sech { font-size:14px; font-weight:700; color:var(--muted); margin:18px 0 6px; letter-spacing:.5px; }
-#home a.law { display:block; font-size:18px; font-weight:700; color:#1a4fa0; text-decoration:underline; padding:6px 0; cursor:pointer; }
+#home .sech.sec { font-size:18pt; color:#c00000; letter-spacing:0; margin:20px 0 6px; }
+#home a.law { display:block; font-size:12pt; font-weight:700; color:#1a4fa0; text-decoration:underline; padding:6px 0; cursor:pointer; }
 #home .meta { color:var(--muted); font-size:13px; margin-top:16px; }
 #home .offline { margin-top:18px; padding:12px 16px; background:#f1f8f1; border:1px solid #cfe5cf; border-radius:6px; font-size:14px; }
 #results div { padding:8px 12px; border-bottom:1px solid #eef0f4; cursor:pointer; }
@@ -173,7 +174,7 @@ function home() {
   $("scope").value = "all";
   let h = '<div id="home"><div class="card">';
   for (const it of S.toc) {
-    if (it[0] === "sec") h += '<div class="sech">' + esc(it[1]) + '</div>';
+    if (it[0] === "sec") h += '<div class="sech sec">' + esc(it[1]) + '</div>';
     else { const L = law(it[1]); if (L) h += '<a class="law" onclick="go(\'n/' + encodeURIComponent(L.id) + '\')">' + esc(L.name) + '</a>'; }
   }
   const pn = (law("poinikos") || {}).note;
