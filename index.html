@@ -63,10 +63,34 @@ main { flex:1; display:flex; min-height:0; }
 #results .rh { font-size:13px; color:var(--muted); }
 #menu { display:none; }
 footer { background:var(--blue); color:#e8ecf7; font-size:20pt; text-align:center; padding:10px 10px; line-height:1.3; }
-@media (max-width:700px) { footer { font-size:14pt; } }
 footer a { color:#fff; text-decoration:none; font-weight:600; }
 footer a:hover { text-decoration:underline; }
 .hidden { display:none !important; }
+.sm { display:none; }
+@media (max-width: 700px) {
+  html, body { height:auto; }
+  body { min-height:100vh; }
+  main { display:block; }
+  #view { overflow:visible; padding:8px 6px 20px; }
+  header { padding:6px 10px; gap:8px; flex-wrap:nowrap; }
+  header .logo { width:32px; height:32px; font-size:18px; }
+  header h1 { font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  header a.dl { padding:5px 9px; font-size:13px; }
+  .lg { display:none; }
+  .sm { display:inline; }
+  .bar { position:sticky; top:0; z-index:10; gap:6px; padding:6px 8px; }
+  .bar button, .bar select, .bar input { font-size:15px; }
+  #menu { order:1; } #homeb { order:2; } #hb { order:3; } #pb { order:4; }
+  #lawname { order:5; flex-basis:100%; font-size:14px; }
+  #lawname:empty { display:none; }
+  #q { order:6; flex:1 1 70%; min-width:0; max-width:none; }
+  #sb { order:7; }
+  #scope { order:8; flex-basis:100%; }
+  #art { padding:14px 12px; font-size:16px; line-height:1.55; }
+  #art p { text-align:left; }
+  .nav button { padding:8px 12px; }
+  footer { font-size:11pt; padding:8px; }
+}
 #loading { padding:40px; text-align:center; color:var(--muted); }
 @media (max-width: 800px) {
   #side { position:fixed; left:0; top:0; bottom:0; z-index:20; width:85%; max-width:360px; box-shadow:2px 0 12px rgba(0,0,0,.25); transform:translateX(-105%); transition:transform .2s; }
@@ -88,17 +112,17 @@ footer a:hover { text-decoration:underline; }
   <div class="logo">⚖</div>
   <h1 id="title" onclick="go('')">ΠΟΛΥΚΩΔΙΚΑΣ</h1>
   <div class="sp"></div>
-  <a class="dl" id="dl" href="#" title="Το πρόγραμμα για Windows, για χρήση χωρίς internet">⬇ Για υπολογιστή (offline)</a>
+  <a class="dl" id="dl" href="#" title="Το πρόγραμμα για Windows, για χρήση χωρίς internet">⬇ <span class="lg">Για υπολογιστή (offline)</span><span class="sm">Offline</span></a>
 </header>
 <div class="bar" id="bar">
   <button id="menu" onclick="toggleSide()">☰ Άρθρα</button>
-  <button onclick="go('')">🏠 Αρχική</button>
+  <button id="homeb" onclick="go('')" title="Αρχική">🏠<span class="lg"> Αρχική</span></button>
   <span class="lawname" id="lawname"></span>
   <input id="q" type="search" placeholder="Αναζήτηση (λέξεις, «φράση»)…" onkeydown="if(event.key==='Enter')doSearch()">
   <select id="scope"><option value="law">σε αυτό το νομοθέτημα</option><option value="all">σε όλα</option></select>
-  <button onclick="doSearch()">Αναζήτηση</button>
+  <button id="sb" onclick="doSearch()" title="Αναζήτηση"><span class="lg">Αναζήτηση</span><span class="sm">🔍</span></button>
   <button id="hb" onclick="toggleHist()" title="Προηγούμενες μορφές">📜 Ιστορικό</button>
-  <button onclick="window.print()" title="Εκτύπωση">🖨</button>
+  <button id="pb" onclick="window.print()" title="Εκτύπωση">🖨</button>
 </div>
 <main>
   <aside id="side" class="hidden">
@@ -158,7 +182,7 @@ function home() {
      + '<a href="' + $("dl").href + '">POLYKODIKAS.exe</a>. Ενημερώνεται μόνο του όταν υπάρχει σύνδεση.</div>';
   if (S.built_at) h += '<div class="meta">Τελευταία ενημέρωση: ' + new Date(S.built_at * 1000).toLocaleString("el-GR") + (S.version ? ' · Έκδοση ' + esc(S.version) : '') + '</div>';
   h += '</div></div>';
-  $("view").innerHTML = h; $("view").scrollTop = 0;
+  $("view").innerHTML = h; $("view").scrollTop = 0; window.scrollTo(0, 0);
 }
 
 function openLaw(id) {
@@ -193,7 +217,7 @@ function show(i) {
   if (a.note) h += '<div class="pubnote"><b>Σημείωση</b>' + a.note + '</div>';
   h += '<div class="artfoot"><a href="https://www.polykodikas.gr">www.polykodikas.gr</a> &nbsp;·&nbsp; ΠΟΛΥΚΩΔΙΚΑΣ - ΣΥΛΛΟΓΗ ΝΟΜΩΝ &nbsp;·&nbsp; Ιωάννης Χήνος</div>';
   h += '</div><div class="nav"><button onclick="step(-1)">◀ Προηγούμενο</button><button onclick="step(1)">Επόμενο ▶</button></div>';
-  $("view").innerHTML = h; $("view").scrollTop = 0;
+  $("view").innerHTML = h; $("view").scrollTop = 0; window.scrollTo(0, 0);
   $("hb").classList.toggle("on", HIST);
   $("hb").classList.toggle("has", !!a.x);
   if (HITS && $("q").value.trim()) mark($("art"), terms($("q").value));
@@ -258,7 +282,7 @@ function doSearch() {
     h += '<div onclick="openHit(\'' + L.id + '\',' + i + ')"><div class="rh">' + esc(L.name) + '</div><div class="rl">' + esc(a.l) + '</div><div class="rx">…' + esc(sn) + '…</div></div>';
   }
   h += '</div></div></div>';
-  $("view").innerHTML = h; $("view").scrollTop = 0;
+  $("view").innerHTML = h; $("view").scrollTop = 0; window.scrollTo(0, 0);
 }
 function openHit(id, i) {
   const q = $("q").value;
