@@ -59,6 +59,9 @@ main { flex:1; display:flex; min-height:0; }
 #results .rx { font-size:14px; color:#333; }
 #results .rh { font-size:13px; color:var(--muted); }
 #menu { display:none; }
+footer { background:var(--blue); color:#e8ecf7; font-size:13px; text-align:center; padding:7px 10px; }
+footer a { color:#fff; text-decoration:none; font-weight:600; }
+footer a:hover { text-decoration:underline; }
 .hidden { display:none !important; }
 #loading { padding:40px; text-align:center; color:var(--muted); }
 @media (max-width: 800px) {
@@ -70,7 +73,7 @@ main { flex:1; display:flex; min-height:0; }
   header h1 { font-size:17px; }
 }
 @media print {
-  header, .bar, #side, .nav, #results { display:none !important; }
+  header, .bar, #side, .nav, #results, footer { display:none !important; }
   body, #view { background:#fff; overflow:visible; display:block; }
   #art { border:none; padding:0; max-width:none; }
 }
@@ -100,6 +103,7 @@ main { flex:1; display:flex; min-height:0; }
   </aside>
   <section id="view"><div id="loading">Φόρτωση…</div></section>
 </main>
+<footer>© Ιωάννης Χήνος &nbsp;·&nbsp; Επικοινωνία: <a href="mailto:info@polykodikas.gr">✉ info@polykodikas.gr</a></footer>
 <script>
 "use strict";
 let S = null, LAW = null, CUR = -1, HIST = false, HITS = null;
