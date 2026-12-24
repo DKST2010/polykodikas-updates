@@ -50,7 +50,17 @@ main { flex:1; display:flex; min-height:0; }
 #art mark { background:#8be9a8; }
 .nav { max-width:900px; margin:12px auto 0; display:flex; justify-content:space-between; }
 .nav button { font:inherit; padding:6px 14px; border:1px solid #bfc5d2; border-radius:4px; background:#fff; cursor:pointer; }
-#home { max-width:900px; margin:0 auto; }
+#home { max-width:1240px; margin:0 auto; display:flex; gap:22px; align-items:flex-start; justify-content:center; }
+#home > .card { flex:1 1 auto; max-width:900px; min-width:0; }
+#home .box { flex:0 0 270px; background:#fff; border:1px solid var(--line); border-radius:6px; padding:18px; text-align:center; }
+#home .box a.dlbig { display:block; background:#2e7d32; color:#fff; font-weight:700; font-size:16px; text-decoration:none; padding:12px 10px; border-radius:5px; }
+#home .box a.dlbig:hover { background:#256628; }
+#home .box .offnote { margin-top:12px; padding:10px 12px; background:#f1f8f1; border:1px solid #cfe5cf; border-radius:6px; font-size:14px; text-align:left; line-height:1.45; }
+#home .box hr { border:0; border-top:1px solid var(--line); margin:18px 0; }
+#home .box a.yt { display:flex; flex-direction:column; align-items:center; gap:8px; color:#c00000; font-weight:700; font-size:15px; text-decoration:none; }
+#home .box a.yt:hover span { text-decoration:underline; }
+#home .card.res { max-width:900px; }
+header a.dl { display:none !important; }
 #home .card { background:#fff; border:1px solid var(--line); border-radius:6px; padding:18px 26px; }
 #home .sech { font-size:14px; font-weight:700; color:var(--muted); margin:18px 0 6px; letter-spacing:.5px; }
 #home .sech.sec { font-size:18pt; color:#c00000; letter-spacing:0; margin:20px 0 6px; }
@@ -91,6 +101,8 @@ footer a:hover { text-decoration:underline; }
   #art p { text-align:left; }
   .nav button { padding:8px 12px; }
   footer { font-size:11pt; padding:8px; }
+  #home { flex-direction:column; align-items:stretch; }
+  #home .box { flex:none; }
 }
 #loading { padding:40px; text-align:center; color:var(--muted); }
 @media (max-width: 800px) {
@@ -179,10 +191,15 @@ function home() {
   }
   const pn = (law("poinikos") || {}).note;
   if (pn) h += '<div class="pubnote" style="margin-top:14px">' + pn + '</div>';
-  h += '<div class="offline">💻 Θέλετε να το έχετε και <b>χωρίς internet</b>; Κατεβάστε το πρόγραμμα για Windows: '
-     + '<a href="' + $("dl").href + '">POLYKODIKAS.exe</a>. Ενημερώνεται μόνο του όταν υπάρχει σύνδεση.</div>';
   if (S.built_at) h += '<div class="meta">Τελευταία ενημέρωση: ' + new Date(S.built_at * 1000).toLocaleString("el-GR") + (S.version ? ' · Έκδοση ' + esc(S.version) : '') + '</div>';
-  h += '</div></div>';
+  h += '</div>';
+  h += '<div class="box"><a class="dlbig" href="' + $("dl").href + '" title="Το πρόγραμμα για Windows, για χρήση χωρίς internet">⬇ Για υπολογιστή (offline)</a>'
+     + '<div class="offnote">💻 Θέλετε να το έχετε και <b>χωρίς internet</b>; Κατεβάστε το πρόγραμμα για Windows: '
+     + '<a href="' + $("dl").href + '">POLYKODIKAS.exe</a>. Ενημερώνεται μόνο του όταν υπάρχει σύνδεση.</div><hr>'
+     + '<a class="yt" href="https://www.youtube.com/watch?v=1TJ-SjiS78M" target="_blank" rel="noopener">'
+     + '<svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#ff0000"/><path d="M27 14 L47 24 L27 34 Z" fill="#fff"/></svg>'
+     + '<span>ΜΕΤΑΒΑΣΗ ΣΕ ΟΔΗΓΙΕΣ</span></a></div>';
+  h += '</div>';
   $("view").innerHTML = h; $("view").scrollTop = 0; window.scrollTo(0, 0);
 }
 
