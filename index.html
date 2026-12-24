@@ -65,6 +65,9 @@ header a.dl { display:none !important; }
 #home .sech { font-size:14px; font-weight:700; color:var(--muted); margin:18px 0 6px; letter-spacing:.5px; }
 #home .sech.sec { font-size:18pt; color:#c00000; letter-spacing:0; margin:20px 0 6px; }
 #home a.law { display:block; font-size:12pt; font-weight:700; color:#1a4fa0; text-decoration:underline; padding:6px 0; cursor:pointer; }
+#home .hfind { display:flex; align-items:center; gap:8px; margin-bottom:4px; }
+#home .hfind input { flex:1; max-width:360px; font:inherit; font-size:14px; padding:6px 10px; border:1px solid #bfc5d2; border-radius:4px; }
+#home .nohit { margin:18px 0; color:var(--muted); font-style:italic; }
 #home .meta { color:var(--muted); font-size:13px; margin-top:16px; }
 #home .offline { margin-top:18px; padding:12px 16px; background:#f1f8f1; border:1px solid #cfe5cf; border-radius:6px; font-size:14px; }
 #results div { padding:8px 12px; border-bottom:1px solid #eef0f4; cursor:pointer; }
@@ -185,10 +188,8 @@ function home() {
   $("side").classList.add("hidden"); $("lawname").textContent = "";
   $("scope").value = "all";
   let h = '<div id="home"><div class="card">';
-  for (const it of S.toc) {
-    if (it[0] === "sec") h += '<div class="sech sec">' + esc(it[1]) + '</div>';
-    else { const L = law(it[1]); if (L) h += '<a class="law" onclick="go(\'n/' + encodeURIComponent(L.id) + '\')">' + esc(L.name) + '</a>'; }
-  }
+  h += '<div class="hfind"><b>Εύρεση:</b><input id="hq" type="search" placeholder="όνομα νομοθετήματος…" oninput="homeFill()" '
+     + 'onkeydown="if(event.key===\'Enter\'){const a=document.querySelector(\'#hlist a.law\');if(a)a.click();}"></div><div id="hlist"></div>';
   const pn = (law("poinikos") || {}).note;
   if (pn) h += '<div class="pubnote" style="margin-top:14px">' + pn + '</div>';
   if (S.built_at) h += '<div class="meta">Τελευταία ενημέρωση: ' + new Date(S.built_at * 1000).toLocaleString("el-GR") + (S.version ? ' · Έκδοση ' + esc(S.version) : '') + '</div>';
@@ -201,6 +202,22 @@ function home() {
      + '<span>ΜΕΤΑΒΑΣΗ ΣΕ ΟΔΗΓΙΕΣ</span></a></div>';
   h += '</div>';
   $("view").innerHTML = h; $("view").scrollTop = 0; window.scrollTo(0, 0);
+  homeFill();
+}
+function homeFill() {
+  const words = fold(($("hq") || {}).value || "").trim().split(/\s+/).filter(Boolean);
+  const ok = L => L && words.every(w => fold(L.name).includes(w));
+  let h = "", any = false, sec = null;
+  for (const it of S.toc) {
+    if (it[0] === "sec") { sec = it[1]; continue; }
+    const L = law(it[1]);
+    if (!ok(L)) continue;
+    if (sec !== null) { h += '<div class="sech sec">' + esc(sec) + '</div>'; sec = null; }
+    h += '<a class="law" onclick="go(\'n/' + encodeURIComponent(L.id) + '\')">' + esc(L.name) + '</a>';
+    any = true;
+  }
+  if (!any) h = '<div class="nohit">Δεν βρέθηκε νομοθέτημα με αυτή την ονομασία.</div>';
+  $("hlist").innerHTML = h;
 }
 
 function openLaw(id) {
