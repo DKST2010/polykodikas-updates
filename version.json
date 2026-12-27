@@ -1,9 +1,9 @@
 {
  "note": "",
- "data_at": 1798363739.4551117,
- "data_sha256": "0521fe7c342a3ed2a7dfe21d8cf22ea1aa113bf0e40897286b85fca98a8aabb6",
- "exe_version": "3.6",
- "exe_sha256": "50a0b87d566e03d9281ff247ed152605b1f5a4bde398fbf2cf82949d165f3862",
- "exe_size": 24838238,
- "made": "27.12.2026 11:29"
+ "data_at": 1798363914.0940287,
+ "data_sha256": "bcbd264850e03fcb645b0f1ffb1052817673626f7b0fffb5160aee7dbd50de45",
+ "exe_version": "3.7",
+ "exe_sha256": "23bda2668fbc0c41188b727f6d88c558564efa2a9ec07b1354cc536724e18392",
+ "exe_size": 24842705,
+ "made": "27.12.2026 11:32"
 }
