@@ -80,7 +80,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 </head>
 <body>
 <header><div class="ic" aria-hidden="true">⚖</div><h1>ΥΠΟΛΟΓΙΣΜΟΣ ΔΙΚΑΣΤΙΚΩΝ ΕΞΟΔΩΝ</h1>
-<div class="bar"><a class="btn" href="./">🏠 ΠΟΛΥΚΩΔΙΚΑΣ</a><button id="bprint">🖨 Εκτύπωση</button><button id="bclear">✕ Καθαρισμός</button><button id="binfo">ℹ Πληροφορίες</button></div></header>
+<div class="bar"><a class="btn" href="./">🏠 ΠΟΛΥΚΩΔΙΚΑΣ</a><button id="bprint">🖨 Εκτύπωση</button><button id="bclear">✕ Καθαρισμός</button><a class="btn" href="EXODA_odigies.pdf" target="_blank" rel="noopener">📄 Οδηγίες (PDF)</a><button id="binfo">ℹ Πληροφορίες</button></div></header>
 <div id="tabs" role="tablist" aria-label="Είδος υπολογισμού"></div>
 <main id="pages"><noscript>Για τον υπολογισμό χρειάζεται να είναι ενεργοποιημένη η JavaScript.</noscript></main>
 <div id="msg" role="status"></div>
@@ -90,7 +90,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <dialog id="info" aria-label="Πληροφορίες"><p>© ΙΩΑΝΝΗΣ ΧΗΝΟΣ<br>Εφέτης</p><p>Επικοινωνία<br><a href="mailto:info@polykodikas.gr">info@polykodikas.gr</a></p><p>ΙΣΤΟΤΟΠΟΣ<br><a href="https://www.polykodikas.gr">www.polykodikas.gr</a></p><hr><small id="ver"></small><small><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAACVElEQVQozzWQsUtbURTGf4Z7a7wE8iIhSDFDgggtjZCKkIBLaIuLQ12UDoUWaRcHl/wFBReHLqVQ6GLpUKRDi3RxkIAKDq0Vm6pQJBJSgj5i8gKPl/ju5dHhpWf44PDxffzOGZrL9UboEU4rzTDKU+GWZTkIgiDwQz3m/yigHMEYA8IYQJxOIkECHpLhSBQhMKFQy6BBh0GJ6Asjqs18ynOvmvXdBate62jJVK2jUQIjYDWf7J/Qdtz1YtOpNVtT84+01B7LfuD7wfGKG/j+5dw7QKbWUnIABEJw8PmWESLWjUvQ1rKlPYAIgGe+uzvC4IakmaO8AhmaRrXdJz8REJKO76Q90KHp83ViBtsAXY0cdxudOeQgqUx19jpbEUBcoTMOJ+PoQZIzK98p/YbwM7ntdC2akiGQ4ds9eqkbGwCZ6YDdyuqwVpha6arPRAVA6fyJHFaVaTWoPYuOEqV4aAAtkzUNthUb3HmQgxZ3em3i6ETflirGeXZgVoqCGOJ2ZbQL+b8SXHn0AIggqskcRGG+JgBrT2vP0xeOAgEf2aZ+uEl39368O1lysGaXIPf8LQIalXPLiW/A3gKMFoF6Kd4tVoFl/7Lg+kHgB2vloPCJcgEkUq1JypEEqWcP2wax+eGpDWprtaA0ide7GkQH8/L68fRIo76bsul6f1ZfNS7H0l+2pWZo5Q1gV7oUTw+3nF9H+z8uMpaz50lNWWAEXmqJFxtth2zl7uJic39dg1ZeTyAwCngPYI8BSC211Jr+0Fwu4d0APesGeq0k/Wg/0YFon5l/0XEStbZbdmAAAAAASUVORK5CYII=" width="28" height="28" alt=""> powered by <a href="https://dikastis.blogspot.com/">https://dikastis.blogspot.com/</a></small><div class="foot"><span></span><button id="xinfo">Κλείσιμο</button></div></dialog>
 <script>
 "use strict";
-const APP_VERSION = "1.12", APP_DATE = "30.12.2026 15:18";
+const APP_VERSION = "1.12", APP_DATE = "30.12.2026 15:38";
 /* ===== ΥΠΟΛΟΓΙΣΜΟΙ (ίδιοι με το ejoda.py) ===== */
 function r2(x) {                                   // μισό προς τα πάνω, πάνω στη δεκαδική γραφή
   let s = String(Math.abs(x)), neg = x < 0;
