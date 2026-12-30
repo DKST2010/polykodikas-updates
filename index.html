@@ -61,7 +61,7 @@ body.dark #infodlg .w .ver { border-top-color:#888; }
 .artfoot a { color:#1f3a8a; text-decoration:none; font-weight:600; }
 .nohist { margin-top:16px; color:#7030A0; font-style:italic; }
 .bar input { background:var(--field); color:inherit; font:inherit; font-size:14px; padding:6px 10px; border:1px solid #bfc5d2; border-radius:4px; min-width:160px; flex:1; max-width:420px; }
-@media (max-width: 1750px) { #ub .lg, #ib .lg, #bmb .lg { display:none; } }
+@media (max-width: 1750px) { #ub .lg, #ib .lg, #bmb .lg, #nb .lg { display:none; } }
 .bar .lawname { font-weight:700; color:var(--blue); margin-right:6px; max-width:240px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 main { flex:1; display:flex; min-height:0; }
 #side { width:330px; background:var(--card); border-right:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
@@ -85,6 +85,22 @@ main { flex:1; display:flex; min-height:0; }
 #art table.tb td, #art table.tb th { border:1px solid #444; padding:4px 7px; vertical-align:top; font-size:15px; text-align:left; }
 #art table.tb th { background:#e8e8e8; }
 #art a.il { color:inherit; cursor:pointer; }
+.mynote { margin-top:20px; border:1px solid #c9a227; border-radius:6px; background:rgba(255,236,150,.25); }
+.mynote .mh { display:flex; align-items:center; gap:4px; flex-wrap:wrap; padding:5px 8px; border-bottom:1px solid #e3cf7a; font-size:14px; }
+.mynote .mh b { color:#8a6d00; margin-right:8px; }
+.mynote .mh button { font:inherit; font-size:13px; min-width:28px; padding:2px 7px; border:1px solid #c9b46a; border-radius:3px; background:var(--card); color:inherit; cursor:pointer; }
+.mynote .mh .sw { width:22px; height:22px; min-width:0; padding:0; }
+.mynote .mh .st { margin-left:auto; font-size:12px; color:var(--muted); }
+.mynote .ed { min-height:70px; padding:10px 14px; outline:none; line-height:1.5; }
+.mynote .ed:empty::before { content:"Γράψτε εδώ τις δικές σας σημειώσεις για το άρθρο· αποθηκεύονται αυτόματα στη συσκευή σας."; color:var(--muted); font-style:italic; }
+body.dark .mynote { border-color:#7a6520; background:rgba(122,101,32,.18); }
+body.dark .mynote .mh { border-bottom-color:#5a4b18; }
+body.dark .mynote .mh b { color:#e0c060; }
+#bkpop { position:absolute; z-index:60; background:var(--card); border:1px solid var(--line); border-radius:6px; box-shadow:0 6px 20px rgba(0,0,0,.25); width:300px; padding:10px 12px; display:none; font-size:14px; }
+#bkpop.show { display:block; }
+#bkpop button { display:block; width:100%; margin-top:8px; padding:7px; font:inherit; font-size:14px; border:1px solid var(--line); border-radius:4px; background:var(--card); color:inherit; cursor:pointer; text-align:left; }
+#bkpop button:hover { background:rgba(31,60,136,.08); }
+#bkpop .t { color:var(--muted); font-size:12px; margin-top:8px; }
 #art .pubnote { margin-top:22px; border-left:4px solid #2e7d32; background:#f1f8f1; padding:8px 14px; }
 #art .pubnote b { color:#2e7d32; }
 #art mark { background:#8be9a8; }
@@ -206,7 +222,7 @@ body.dark footer a { color:#fff; }
   .sm { display:inline; }
   .bar { position:sticky; top:0; z-index:10; gap:6px; padding:6px 8px; }
   .bar button, .bar select, .bar input { font-size:15px; }
-  #menu { order:1; } #homeb { order:2; } #hb { order:3; } #pb { order:4; } #db { order:4; } #bmb, #fzg, #ib, #ub, #fsb { order:4; }
+  #menu { order:1; } #homeb { order:2; } #hb { order:3; } #pb { order:4; } #db { order:4; } #bmb, #fzg, #ib, #ub, #fsb, #nb { order:4; }
   #fsb { display:none; }
   #lawname { order:5; flex-basis:100%; font-size:14px; }
   #lawname:empty { display:none; }
@@ -233,7 +249,9 @@ body.dark footer a { color:#fff; }
 @media print {
   body.dark { --card:#fff; --page:#fff; color:#111; }
   body.dark #art * { color:#111 !important; background:transparent !important; }
-  header, .bar, #side, .nav, #results, footer { display:none !important; }
+  header, .bar, #side, .nav, #results, footer, .mynote .mh, #bkpop { display:none !important; }
+  .mynote.empty { display:none !important; }
+  .mynote { border:1px solid #999 !important; background:none !important; }
   body, #view { background:#fff; overflow:visible; display:block; }
   #art { border:none; padding:0; max-width:none; }
 }
@@ -260,10 +278,13 @@ body.dark footer a { color:#fff; }
   <span class="grp" id="fzg"><button onclick="fz(-1)" title="Μικρότερα γράμματα">A−</button><button onclick="fz(1)" title="Μεγαλύτερα γράμματα">A+</button></span>
   <button id="fsb" onclick="fullScr()" title="Πλήρης οθόνη">⛶</button>
   <button id="ub" onclick="checkUpdate(true)" title="Έλεγχος για ενημερώσεις">⟳<span class="lg"> Ενημερώσεις</span></button>
+  <button id="nb" onclick="bkMenu(event)" title="Οι σημειώσεις μου: εξαγωγή / εισαγωγή">💾<span class="lg"> Οι σημειώσεις μου</span></button>
   <button id="ib" onclick="showInfo()" title="Πληροφορίες">ℹ<span class="lg"> Πληροφορίες</span></button>
 </div>
 <div id="offl">Χωρίς σύνδεση — εμφανίζονται οι νόμοι της τελευταίας ενημέρωσης</div>
 <div id="bmpop"></div>
+<div id="bkpop"></div>
+<input type="file" id="bkfile" accept=".json,application/json" style="display:none" onchange="bkImport(this)">
 <div id="toast"></div>
 <main>
   <aside id="side" class="hidden">
@@ -443,12 +464,14 @@ function home() {
      + '<li class="p">Υπολογιστής, κινητό και tablet</li>'
      + '<li class="p">Λειτουργεί και χωρίς internet</li>'
      + '<li class="p">Ενημερώνεται αυτόματα</li>'
+     + '<li class="p">Δικές σας σημειώσεις και σελιδοδείκτες, με εξαγωγή / εισαγωγή σε αρχείο</li>'
      + '<li class="m">Χρειάζεται internet την πρώτη φορά</li>'
-     + '<li class="m">Αν σβηστούν τα δεδομένα του browser, χάνονται οι σελιδοδείκτες (οι νόμοι ξανακατεβαίνουν)</li></ul>'
+     + '<li class="m">Αν σβηστούν τα δεδομένα του browser, χάνονται σημειώσεις και σελιδοδείκτες, εκτός αν έχετε κρατήσει αντίγραφο με την εξαγωγή (οι νόμοι ξανακατεβαίνουν)</li></ul>'
      + web + '</div>'
      + '<div class="opt"><h4>💻 Πρόγραμμα για Windows (exe)</h4>'
      + '<ul><li class="p">Λειτουργεί χωρίς internet από την πρώτη στιγμή (και από USB)</li>'
      + '<li class="p">Ανεξάρτητο από τον browser</li>'
+     + '<li class="p">Δικές σας σημειώσεις και σελιδοδείκτες, σε αρχείο στον υπολογιστή</li>'
      + '<li class="p">Ενημερώνεται μόνο του όταν υπάρχει σύνδεση</li>'
      + '<li class="m">Μόνο για υπολογιστές Windows</li>'
      + '<li class="m">Το antivirus μπορεί να εμφανίσει προειδοποίηση</li></ul>'
@@ -507,6 +530,7 @@ function show(i) {
   if (HIST) h += a.x ? a.x : '<div class="nohist">Το άρθρο δεν έχει προηγούμενες μορφές.</div>';
   if (a.note) h += '<div class="pubnote"><b>Σημείωση</b>' + a.note + '</div>';
   if (a.att && a.att.length) h += attHtml(a.att);
+  h += myNoteHtml(a);
   h += '<div class="artfoot"><a href="https://www.polykodikas.gr">www.polykodikas.gr</a> &nbsp;·&nbsp; ΠΟΛΥΚΩΔΙΚΑΣ - ΣΥΛΛΟΓΗ ΝΟΜΩΝ &nbsp;·&nbsp; Ιωάννης Χήνος</div>';
   h += '</div><div class="nav"><button onclick="step(-1)">◀ Προηγούμενο</button><button onclick="step(1)">Επόμενο ▶</button></div>';
   $("view").innerHTML = h; $("view").scrollTop = 0; window.scrollTo(0, 0);
@@ -527,6 +551,140 @@ function attHtml(list) {
 // ---------- σελιδοδείκτες (αποθηκεύονται στη συσκευή του χρήστη) ----------
 function bmAll() { return lsGet("pk_bm", {}); }
 function bmLaw() { return LAW ? (bmAll()[LAW.id] || []) : []; }
+// ---------- οι σημειώσεις του αναγνώστη (αποθηκεύονται αυτόματα στη συσκευή του) ----------
+function myNotes() { return lsGet("pk_notes", {}); }
+function myNoteGet(lawId, n) { return ((myNotes()[lawId] || {})[n]) || ""; }
+function cleanHtml(html) {             // μόνο απλή μορφοποίηση: χωρίς scripts, συνδέσμους, εικόνες κ.λπ.
+  const doc = new DOMParser().parseFromString("<div>" + (html || "") + "</div>", "text/html");
+  const ok = {B:1, STRONG:1, I:1, EM:1, U:1, S:1, STRIKE:1, SPAN:1, FONT:1, BR:1, DIV:1, P:1};
+  (function walk(el) {
+    for (const c of Array.from(el.childNodes)) {
+      if (c.nodeType === 3) continue;
+      if (c.nodeType !== 1 || !ok[c.tagName]) {
+        if (c.nodeType === 1 && !/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED)$/.test(c.tagName)) { walk(c); while (c.firstChild) el.insertBefore(c.firstChild, c); }
+        c.remove(); continue;
+      }
+      const col = c.style ? c.style.color : "", bg = c.style ? c.style.backgroundColor : "", fc = c.getAttribute("color");
+      for (const at of Array.from(c.attributes)) c.removeAttribute(at.name);
+      if (col) c.style.color = col;
+      if (bg) c.style.backgroundColor = bg;
+      if (fc && c.tagName === "FONT") c.setAttribute("color", fc);
+      walk(c);
+    }
+  })(doc.body.firstChild);
+  return doc.body.firstChild.innerHTML;
+}
+function myNoteHtml(a) {
+  const v = myNoteGet(LAW.id, a.n);
+  const sw = (c, t, cmd) => '<button class="sw" title="' + t + '" style="background:' + c + '" onmousedown="event.preventDefault()" onclick="noteCmd(\'' + cmd + '\',\'' + c + '\')"></button>';
+  return '<div class="mynote' + (v ? '' : ' empty') + '"><div class="mh"><b>📝 Οι σημειώσεις μου</b>'
+    + '<button title="Έντονα" onmousedown="event.preventDefault()" onclick="noteCmd(\'bold\')"><b style="color:inherit;margin:0">B</b></button>'
+    + '<button title="Πλάγια" onmousedown="event.preventDefault()" onclick="noteCmd(\'italic\')"><i>I</i></button>'
+    + '<button title="Υπογράμμιση" onmousedown="event.preventDefault()" onclick="noteCmd(\'underline\')"><u>U</u></button>'
+    + sw("#c00000", "Κόκκινα γράμματα", "foreColor") + sw("#0000ff", "Μπλε γράμματα", "foreColor")
+    + sw("#00a040", "Πράσινα γράμματα", "foreColor") + sw("#ffff00", "Κίτρινη επισήμανση", "hiliteColor")
+    + '<button title="Καθαρισμός μορφοποίησης" onmousedown="event.preventDefault()" onclick="noteCmd(\'removeFormat\')">✕</button>'
+    + '<span class="st" id="nst"></span></div>'
+    + '<div class="ed" id="ned" contenteditable="true" spellcheck="true" oninput="noteInput()" onpaste="notePaste(event)">' + cleanHtml(v) + '</div></div>';
+}
+function noteCmd(cmd, val) {
+  const ed = $("ned"); if (!ed) return;
+  ed.focus();
+  try { document.execCommand("styleWithCSS", false, true); } catch (e) {}
+  if (cmd === "removeFormat") { document.execCommand("removeFormat"); try { document.execCommand("hiliteColor", false, "transparent"); } catch (e) {} }
+  else document.execCommand(cmd, false, val || null);
+  noteInput();
+}
+function notePaste(e) {                  // επικόλληση μόνο ως απλό κείμενο
+  e.preventDefault();
+  const t = (e.clipboardData || window.clipboardData).getData("text/plain");
+  document.execCommand("insertText", false, t);
+}
+function noteInput() {
+  clearTimeout(noteInput.h);
+  const st = $("nst"); if (st) st.textContent = "…";
+  const ed = $("ned"); if (!ed || !LAW || CUR < 0) return;
+  const tgt = [LAW.id, LAW.arts[CUR].n, ed];
+  noteInput.h = setTimeout(() => noteSave(tgt), 500);
+}
+function noteSave(tgt) {                 // αποθηκεύει στο άρθρο όπου γράφτηκε η σημείωση
+  const [lid, n, ed] = tgt, all = myNotes();
+  let html = cleanHtml(ed.innerHTML);
+  if (!ed.textContent.trim()) html = "";
+  const lst = all[lid] || {};
+  if (html) lst[n] = html; else delete lst[n];
+  if (Object.keys(lst).length) all[lid] = lst; else delete all[lid];
+  lsSet("pk_notes", all);
+  const st = ed.parentNode.querySelector(".st"); if (st) st.textContent = "✓ Αποθηκεύτηκε";
+  ed.parentNode.classList.toggle("empty", !html);
+}
+// ---------- εξαγωγή / εισαγωγή σημειώσεων και σελιδοδεικτών ----------
+function bkCount() {
+  let nn = 0, bb = 0;
+  for (const v of Object.values(myNotes())) nn += Object.keys(v).length;
+  for (const v of Object.values(bmAll())) bb += v.length;
+  return [nn, bb];
+}
+function bkMenu(ev) {
+  ev.stopPropagation();
+  const p = $("bkpop");
+  if (p.classList.contains("show")) { p.classList.remove("show"); return; }
+  const [nn, bb] = bkCount();
+  p.innerHTML = '<b>💾 Οι σημειώσεις μου</b><div class="t">Αποθηκεύονται αυτόματα σε αυτή τη συσκευή: '
+    + nn + ' σημειώσεις, ' + bb + ' σελιδοδείκτες. Κρατήστε κάθε τόσο αντίγραφο σε αρχείο· με αυτό τα μεταφέρετε και σε άλλη συσκευή.</div>'
+    + '<button onclick="bkExport()">⬇ Εξαγωγή σε αρχείο (σημειώσεις και σελιδοδείκτες)</button>'
+    + '<button onclick="$(\'bkfile\').click()">⬆ Εισαγωγή από αρχείο</button>';
+  const r = $("nb").getBoundingClientRect();
+  p.style.left = Math.max(6, Math.min(r.left + scrollX, innerWidth - 320)) + "px";
+  p.style.top = (r.bottom + scrollY + 4) + "px";
+  p.classList.add("show");
+}
+document.addEventListener("click", e => { if (!e.target.closest("#bkpop")) $("bkpop").classList.remove("show"); });
+function bkExport() {
+  const d = {app: "polykodikas", kind: "simeioseis", v: 1, saved_at: Date.now(), notes: myNotes(), bookmarks: bmAll()};
+  const blob = new Blob([JSON.stringify(d, null, 1)], {type: "application/json"});
+  const a = document.createElement("a");
+  const t = new Date(), z = x => String(x).padStart(2, "0");
+  a.href = URL.createObjectURL(blob);
+  a.download = "polykodikas_simeioseis_" + t.getFullYear() + "-" + z(t.getMonth() + 1) + "-" + z(t.getDate()) + ".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  $("bkpop").classList.remove("show");
+  toast("Το αρχείο αποθηκεύτηκε στις Λήψεις (Downloads).");
+}
+function bkImport(inp) {
+  const f = inp.files && inp.files[0]; inp.value = "";
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    let d;
+    try { d = JSON.parse(rd.result); } catch (e) { d = null; }
+    if (!d || d.app !== "polykodikas" || typeof d.notes !== "object") { toast("Το αρχείο δεν είναι αρχείο σημειώσεων του ΠΟΛΥΚΩΔΙΚΑ."); return; }
+    let nn = 0, bb = 0;
+    for (const v of Object.values(d.notes || {})) nn += Object.keys(v || {}).length;
+    for (const v of Object.values(d.bookmarks || {})) bb += (v || []).length;
+    if (!confirm("Εισαγωγή " + nn + " σημειώσεων και " + bb + " σελιδοδεικτών;\n\nΟι σημειώσεις του αρχείου προστίθενται στις υπάρχουσες· "
+                 + "όπου το ίδιο άρθρο έχει ήδη σημείωση, κρατιέται αυτή του αρχείου.")) return;
+    const notes = myNotes();
+    for (const [lid, m] of Object.entries(d.notes || {})) {
+      if (!m || typeof m !== "object") continue;
+      notes[lid] = notes[lid] || {};
+      for (const [n, h] of Object.entries(m)) { const c = cleanHtml(String(h)); if (c) notes[lid][n] = c; }
+    }
+    const bms = bmAll();
+    for (const [lid, l] of Object.entries(d.bookmarks || {})) {
+      if (!Array.isArray(l)) continue;
+      const cur = bms[lid] || [];
+      for (const n of l) if (!cur.includes(String(n))) cur.push(String(n));
+      if (cur.length) bms[lid] = cur;
+    }
+    lsSet("pk_notes", notes); lsSet("pk_bm", bms);
+    $("bkpop").classList.remove("show");
+    route(); toast("Η εισαγωγή ολοκληρώθηκε.");
+  };
+  rd.readAsText(f, "utf-8");
+}
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 function bmState() {
   const b = $("bmb"); b.disabled = !LAW;
   b.classList.toggle("bmk", !!LAW && bmLaw().some(n => LAW.arts.some(a => a.n === n)));
@@ -580,7 +738,7 @@ function showInfo() {
   d.classList.add("show");
 }
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") { ["instdlg", "infodlg"].forEach(id => { const x = $(id); if (x) x.classList.remove("show"); }); $("bmpop").classList.remove("show"); }
+  if (e.key === "Escape") { ["instdlg", "infodlg"].forEach(id => { const x = $(id); if (x) x.classList.remove("show"); }); $("bmpop").classList.remove("show"); $("bkpop").classList.remove("show"); }
   if (e.key === "F3" && LAW) { e.preventDefault(); step(1); }
 });
 function step(d) {
