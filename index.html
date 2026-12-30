@@ -85,6 +85,11 @@ main { flex:1; display:flex; min-height:0; }
 #art table.tb td, #art table.tb th { border:1px solid #444; padding:4px 7px; vertical-align:top; font-size:15px; text-align:left; }
 #art table.tb th { background:#e8e8e8; }
 #art a.il { color:inherit; cursor:pointer; }
+.artrow { display:flex; gap:16px; align-items:flex-start; max-width:1260px; margin:0 auto; }
+.artrow #art { flex:1 1 auto; min-width:0; margin:0; }
+.artrow .mynote { flex:0 0 320px; margin-top:0; position:sticky; top:8px; }
+.artrow .mynote .ed { min-height:260px; max-height:70vh; overflow:auto; }
+@media (max-width: 1100px) { .artrow { flex-direction:column; align-items:stretch; } .artrow .mynote { flex:none; position:static; } .artrow .mynote .ed { min-height:90px; max-height:none; } }
 .mynote { margin-top:20px; border:1px solid #c9a227; border-radius:6px; background:rgba(255,236,150,.25); }
 .mynote .mh { display:flex; align-items:center; gap:4px; flex-wrap:wrap; padding:5px 8px; border-bottom:1px solid #e3cf7a; font-size:14px; }
 .mynote .mh b { color:#8a6d00; margin-right:8px; }
@@ -104,7 +109,7 @@ body.dark .mynote .mh b { color:#e0c060; }
 #art .pubnote { margin-top:22px; border-left:4px solid #2e7d32; background:#f1f8f1; padding:8px 14px; }
 #art .pubnote b { color:#2e7d32; }
 #art mark { background:#8be9a8; }
-.nav { max-width:900px; margin:12px auto 0; display:flex; justify-content:space-between; }
+.nav { max-width:1260px; margin:12px auto 0; display:flex; justify-content:space-between; }
 .nav button { font:inherit; padding:6px 14px; border:1px solid #bfc5d2; border-radius:4px; background:var(--card); cursor:pointer; }
 #home { max-width:1520px; margin:0 auto; display:flex; gap:22px; align-items:flex-start; justify-content:center; }
 #home > .card { flex:1 1 auto; max-width:900px; min-width:0; }
@@ -123,6 +128,12 @@ body.dark #instdlg h3, body.dark #infodlg h3 { color:#ff6b6b; }
 #home .box a.pdfl { display:block; margin-top:14px; padding:9px; border:1px solid var(--line); border-radius:5px; color:#1f3c88; font-weight:700; font-size:14px; text-decoration:none; }
 #home .box a.pdfl:hover { background:rgba(31,60,136,.08); }
 body.dark #home .box a.pdfl { color:#8ab4f8; }
+#home .box .orow { display:flex; gap:10px; align-items:stretch; margin-bottom:12px; }
+#home .box .orow .opt { flex:1; margin-bottom:0; }
+#home .box a.side { flex:0 0 96px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; border:1px solid var(--line); border-radius:6px; padding:8px 4px; text-align:center; text-decoration:none; color:#c00000; font-weight:700; font-size:12.5px; line-height:1.25; }
+#home .box a.side:hover { background:rgba(192,0,0,.06); }
+#home .box a.side svg { width:52px; height:auto; }
+body.dark #home .box a.side { color:#ff6b6b; }
 #home .ad { order:-1; flex:0 0 230px; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:16px; text-align:center; }
 #home .ad a { display:block; text-decoration:none; color:inherit; }
 #home .ad img { width:150px; height:150px; display:block; margin:4px auto 10px; border:1px solid #999; }
@@ -133,7 +144,7 @@ body.dark #home .box a.pdfl { color:#8ab4f8; }
 #home .ad a:hover .go { background:#16306e; }
 body.dark #home .ad .t2 { color:#ff6b6b; }
 @media (max-width: 1100px) { #home { flex-wrap:wrap; } #home .ad { order:5; flex:1 1 100%; } }
-#home .box { flex:0 0 300px; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:18px; text-align:center; }
+#home .box { flex:0 0 400px; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:18px; text-align:center; }
 #home .box a.dlbig { display:block; background:#2e7d32; color:#fff; font-weight:700; font-size:16px; text-decoration:none; padding:12px 10px; border-radius:5px; }
 #home .box a.dlbig:hover { background:#256628; }
 #home .box .offnote { margin-top:12px; padding:10px 12px; background:#f1f8f1; border:1px solid #cfe5cf; border-radius:6px; font-size:14px; text-align:left; line-height:1.45; }
@@ -254,6 +265,9 @@ body.dark footer a { color:#fff; }
   body.dark #art * { color:#111 !important; background:transparent !important; }
   header, .bar, #side, .nav, #results, footer, .mynote .mh, #bkpop { display:none !important; }
   .mynote.empty { display:none !important; }
+  .artrow { display:block !important; }
+  .artrow .mynote { margin-top:16px !important; }
+  .artrow .mynote .ed { max-height:none !important; }
   .mynote { border:1px solid #999 !important; background:none !important; }
   body, #view { background:#fff; overflow:visible; display:block; }
   #art { border:none; padding:0; max-width:none; }
@@ -462,7 +476,7 @@ function home() {
     ? '<div class="ok">✓ Τη χρησιμοποιείτε ήδη ως εφαρμογή</div>'
     : '<button class="inst" onclick="installApp()">⬇ Εγκατάσταση εφαρμογής</button>';
   h += '<div class="box"><div class="instt">Εγκατάσταση στον υπολογιστή ή στο κινητό</div>'
-     + '<div class="opt"><h4>🌐 Εφαρμογή (μέσω browser)</h4>'
+     + '<div class="orow"><div class="opt"><h4>🌐 Εφαρμογή (μέσω browser)</h4>'
      + '<ul><li class="p">Χωρίς προειδοποιήσεις από antivirus (π.χ. Norton)</li>'
      + '<li class="p">Υπολογιστής, κινητό και tablet</li>'
      + '<li class="p">Λειτουργεί και χωρίς internet</li>'
@@ -471,18 +485,20 @@ function home() {
      + '<li class="m">Χρειάζεται internet την πρώτη φορά</li>'
      + '<li class="m">Αν σβηστούν τα δεδομένα του browser, χάνονται σημειώσεις και σελιδοδείκτες, εκτός αν έχετε κρατήσει αντίγραφο με την εξαγωγή (οι νόμοι ξανακατεβαίνουν)</li></ul>'
      + web + '</div>'
-     + '<div class="opt"><h4>💻 Πρόγραμμα για Windows (exe)</h4>'
+     + '<a class="side" href="POLYKODIKAS_odigies.pdf" target="_blank" rel="noopener" title="Οδηγίες χρήσης σε PDF">'
+     + '<svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 2h26l12 12v38a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#c00000" stroke-width="2.5"/><path d="M30 2v12h12" fill="#f5d0d0" stroke="#c00000" stroke-width="2.5"/><rect x="0" y="30" width="40" height="16" rx="2" fill="#c00000"/><text x="20" y="42.5" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">PDF</text></svg>'
+     + '<span>ΟΔΗΓΙΕΣ ΧΡΗΣΗΣ</span></a></div>'
+     + '<div class="orow"><div class="opt"><h4>💻 Πρόγραμμα για Windows (exe)</h4>'
      + '<ul><li class="p">Λειτουργεί χωρίς internet από την πρώτη στιγμή (και από USB)</li>'
      + '<li class="p">Ανεξάρτητο από τον browser</li>'
      + '<li class="p">Δικές σας σημειώσεις και σελιδοδείκτες, σε αρχείο στον υπολογιστή</li>'
      + '<li class="p">Ενημερώνεται μόνο του όταν υπάρχει σύνδεση</li>'
      + '<li class="m">Μόνο για υπολογιστές Windows</li>'
      + '<li class="m">Το antivirus μπορεί να εμφανίσει προειδοποίηση</li></ul>'
-     + '<a class="dlbig" style="margin-top:10px" href="' + $("dl").href + '">⬇ Λήψη POLYKODIKAS.exe</a></div><hr>'
-     + '<a class="yt" href="https://youtu.be/kgv4dY5BuyI" target="_blank" rel="noopener">'
+     + '<a class="dlbig" style="margin-top:10px" href="' + $("dl").href + '">⬇ Λήψη POLYKODIKAS.exe</a></div>'
+     + '<a class="side yt" href="https://youtu.be/kgv4dY5BuyI" target="_blank" rel="noopener" title="Βίντεο οδηγιών για το πρόγραμμα exe">'
      + '<svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#ff0000"/><path d="M27 14 L47 24 L27 34 Z" fill="#fff"/></svg>'
-     + '<span>ΜΕΤΑΒΑΣΗ ΣΕ ΟΔΗΓΙΕΣ</span></a>'
-     + '<a class="pdfl" href="POLYKODIKAS_odigies.pdf" target="_blank" rel="noopener">📄 ΟΔΗΓΙΕΣ ΧΡΗΣΗΣ (PDF)</a></div>';
+     + '<span>ΟΔΗΓΙΕΣ ΜΟΝΟ ΓΙΑ ΤΟ EXE</span></a></div></div>';
   h += '</div>';
   $("view").innerHTML = h; $("view").scrollTop = 0; window.scrollTo(0, 0);
   homeFill();
@@ -530,13 +546,12 @@ function show(i) {
   CUR = i;
   const a = LAW.arts[i];
   if (!a) { $("view").innerHTML = ""; return; }
-  let h = '<div id="art">' + (a.sec ? '<div class="sec">' + esc(a.sec) + '</div>' : '') + a.h;
+  let h = '<div class="artrow"><div id="art">' + (a.sec ? '<div class="sec">' + esc(a.sec) + '</div>' : '') + a.h;
   if (HIST) h += a.x ? a.x : '<div class="nohist">Το άρθρο δεν έχει προηγούμενες μορφές.</div>';
   if (a.note) h += '<div class="pubnote"><b>Σημείωση</b>' + a.note + '</div>';
   if (a.att && a.att.length) h += attHtml(a.att);
-  h += myNoteHtml(a);
   h += '<div class="artfoot"><a href="https://www.polykodikas.gr">www.polykodikas.gr</a> &nbsp;·&nbsp; ΠΟΛΥΚΩΔΙΚΑΣ - ΣΥΛΛΟΓΗ ΝΟΜΩΝ &nbsp;·&nbsp; Ιωάννης Χήνος</div>';
-  h += '</div><div class="nav"><button onclick="step(-1)">◀ Προηγούμενο</button><button onclick="step(1)">Επόμενο ▶</button></div>';
+  h += '</div>' + myNoteHtml(a) + '</div><div class="nav"><button onclick="step(-1)">◀ Προηγούμενο</button><button onclick="step(1)">Επόμενο ▶</button></div>';
   $("view").innerHTML = h; $("view").scrollTop = 0; window.scrollTo(0, 0);
   $("hb").classList.toggle("on", HIST);
   $("hb").classList.toggle("has", !!a.x);
