@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Υπολογισμός δικαστικών εξόδων — ΠΟΛΥΚΩΔΙΚΑΣ</title>
+<meta name="description" content="Υπολογισμός δικαστικών εξόδων και δικαστικού ενσήμου: πρωτοβάθμια δίκη, έφεση, διανομή και έφεση διανομής.">
+<meta name="theme-color" content="#1f3c88">
+<link rel="canonical" href="https://www.polykodikas.gr/exoda.html">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--blue:#1f3c88;--red:#c00000;--bg:#e9e4cc;--card:#f5f5dc;--line:#d8d3b4;--out:#e6ecf8;--bad:#d32f2f}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:#111;font:16px/1.4 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--blue);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 14px}
+header .ic{background:#8b1a1a;color:#e8b84a;width:40px;height:40px;display:grid;place-items:center;font-size:22px;border-radius:2px;flex:none}
+header h1{font-size:20px;margin:0;flex:1 1 240px;line-height:1.2}
+button,.btn{font:inherit;font-size:14px;background:#fdfdf5;color:#111;border:1px solid #bbb;border-radius:4px;padding:6px 11px;min-height:36px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.btn:hover{background:#fff}
+:focus-visible{outline:3px solid #e8a200;outline-offset:1px}
+.bar{display:flex;flex-wrap:wrap;gap:6px}
+#tabs{display:flex;flex-wrap:wrap;gap:4px;background:var(--card);border-bottom:1px solid var(--line);padding:8px 14px 0}
+#tabs button{border-radius:6px 6px 0 0;border-bottom:0;font-weight:700;padding:9px 16px;background:#dedbc6}
+#tabs [aria-selected=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:14px 14px 24px}
+section{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:14px 18px 16px;margin-bottom:14px}
+h2{color:var(--red);font-size:18px;margin:0 0 10px}
+h3{color:var(--red);font-size:16px;margin:16px 0 6px}
+h3.blue{color:var(--blue);margin-top:4px}
+.role{color:#111;font-size:14px}
+.sub{color:#555;font-style:italic;font-size:14px;margin:-4px 0 8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:0 12px;align-items:center;max-width:560px;margin:4px 0}
+.row label{font-weight:700;font-size:15px}
+.row .lb{font-size:15px}
+.row input,.row output,.irow input{font:inherit;text-align:right;width:100%;height:36px;padding:4px 8px;border-radius:3px;font-variant-numeric:tabular-nums}
+.row input,.irow input{background:#fffef6;border:1px solid #777;color:#111}
+.row output{background:var(--out);border:1px solid transparent;display:block;line-height:26px}
+.multi{cursor:pointer}
+.note{grid-column:1/-1;text-align:right;font-size:12px;color:#666}
+.note:empty{display:none}
+.note.warn{color:var(--red);font-weight:700;font-size:14px}
+.big .lb{font-weight:700;color:var(--blue)}
+.big output{font-weight:700;font-size:18px;color:var(--blue);background:#d7e1f5}
+.redt .lb,.redt output{color:var(--red)}
+.row .bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:8px 0;max-width:560px}
+.chk input,.radio input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--blue)}
+.chk:has(:disabled){color:#8a8a7a}
+.radio{display:flex;flex-wrap:wrap;gap:6px 22px;margin:4px 0 8px;font-weight:700;font-size:15px}
+.radio label{display:flex;gap:7px;align-items:center;min-height:32px}
+.klim{font-size:13px}.klim b{color:var(--blue)}
+.klim table{border-collapse:collapse;width:100%;margin-top:4px}
+.klim td{padding:2px 0}.klim td+td{text-align:right;font-variant-numeric:tabular-nums}
+.klim .t td{font-weight:700;border-top:1px solid #aaa}
+.anel{background:#ffff66;border:1px solid #333;padding:9px 11px;font-size:14px;margin:18px 0 0}
+#msg{position:sticky;bottom:0;background:#fffbe6;border-top:1px solid var(--line);padding:7px 14px;font-size:14px;color:#444}
+#msg.warn{background:#fde4e1;color:#9b0000;font-weight:700}
+footer{background:var(--blue);color:#fff;text-align:center;padding:12px;font-size:17px}
+footer a{color:#fff;font-weight:700}
+footer small{display:block;opacity:.85;font-size:13px;margin-top:3px}
+dialog{border:1px solid #666;border-radius:6px;padding:18px;width:min(680px,94vw);background:#fbfbfb;color:#111}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.irow{display:grid;grid-template-columns:minmax(0,1fr) 130px 40px;gap:6px;margin:5px 0}
+.irow .ir{text-align:left}.irow button{justify-content:center;color:var(--red);padding:0}
+.isum{text-align:right;font-weight:700;color:var(--blue);margin:10px 46px 10px 0}
+.err{color:var(--red);font-weight:700;margin:0}
+.foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.foot :first-child{margin-right:auto}
+.pri{background:var(--blue);color:#fff;border-color:var(--blue)}.pri:hover{background:#2a4da8}
+#info p{margin:0 0 22px;font-size:17px}#info a{color:#0b57a4}
+#info hr{height:9px;background:#000;border:0;margin:22px 0 6px}
+#info small{color:#444;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ptitle{display:none}
+@media(max-width:860px){.two{grid-template-columns:1fr;gap:16px}}
+@media(max-width:480px){main{padding:10px 8px}section{padding:12px}.row{grid-template-columns:minmax(0,1fr) 132px}.row label,.row .lb{font-size:14px}#tabs{padding:6px 8px 0}#tabs button{padding:8px 9px;font-size:13px;flex:1 1 auto;justify-content:center}.row input{font-size:16px}.irow{grid-template-columns:minmax(0,1fr) 104px 38px}}
+@media print{:focus-visible{outline:0}.klim{font-size:10px}.klim td{white-space:nowrap}body{background:#fff;font-size:12px;display:block}header,#tabs,#msg,footer,.note:not(.warn),.anel,dialog{display:none!important}main{max-width:none;padding:0}.ptitle{display:block;color:var(--blue);font-weight:700;font-size:16px;margin-bottom:8px}section{background:#fff;border:0;border-top:1px solid #999;border-radius:0;padding:8px 0;margin:0}.row{margin:0}.row input,.row output{height:auto;padding:1px 4px;border:0;background:none;line-height:1.4;font-size:13px}.row .bad{color:var(--bad);background:none}.two{grid-template-columns:minmax(0,1fr) 230px}.chk{font-size:11px;margin:3px 0}.pitem{color:#555;font-size:12px}.pitem span:first-child{padding-left:16px}.pitem span+span{text-align:right;padding-right:4px}h2{font-size:14px;margin:0 0 4px}h3{font-size:13px;margin:6px 0 2px}}
+@media screen{.pitem{display:none}}
+</style>
+</head>
+<body>
+<header><div class="ic" aria-hidden="true">⚖</div><h1>ΥΠΟΛΟΓΙΣΜΟΣ ΔΙΚΑΣΤΙΚΩΝ ΕΞΟΔΩΝ</h1>
+<div class="bar"><a class="btn" href="./">🏠 ΠΟΛΥΚΩΔΙΚΑΣ</a><button id="bprint">🖨 Εκτύπωση</button><button id="bclear">✕ Καθαρισμός</button><button id="binfo">ℹ Πληροφορίες</button></div></header>
+<div id="tabs" role="tablist" aria-label="Είδος υπολογισμού"></div>
+<main id="pages"><noscript>Για τον υπολογισμό χρειάζεται να είναι ενεργοποιημένη η JavaScript.</noscript></main>
+<div id="msg" role="status"></div>
+<footer>© Ιωάννης Χήνος · Επικοινωνία: <a href="mailto:info@polykodikas.gr">✉ info@polykodikas.gr</a><small>Τα ποσά που γράφετε μένουν στη συσκευή σας· δεν αποθηκεύονται και δεν στέλνονται πουθενά.</small></footer>
+<dialog id="dlg" aria-labelledby="ititle"><h2 id="ititle"></h2><p class="sub">Μία αιτία και ένα ποσό σε κάθε γραμμή· το άθροισμα μεταφέρεται στο πεδίο.</p><div id="irows"></div><div class="isum">ΣΥΝΟΛΟ: <span id="isum"></span></div><p class="err" id="ierr" role="alert"></p><div class="foot"><button id="iadd">＋ Νέα γραμμή</button><button id="iok" class="pri">OK</button><button id="icancel">Άκυρο</button></div></dialog>
+<dialog id="clr"><p>Καθαρισμός όλων των πεδίων της καρτέλας «<span id="cname"></span>»;</p><div class="foot"><span></span><button id="cyes" class="pri">Ναι, καθαρισμός</button><button id="cno">Άκυρο</button></div></dialog>
+<dialog id="info" aria-label="Πληροφορίες"><p>© ΙΩΑΝΝΗΣ ΧΗΝΟΣ<br>Εφέτης</p><p>Επικοινωνία<br><a href="mailto:info@polykodikas.gr">info@polykodikas.gr</a></p><p>ΙΣΤΟΤΟΠΟΣ<br><a href="https://www.polykodikas.gr">www.polykodikas.gr</a></p><hr><small id="ver"></small><small><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAACVElEQVQozzWQsUtbURTGf4Z7a7wE8iIhSDFDgggtjZCKkIBLaIuLQ12UDoUWaRcHl/wFBReHLqVQ6GLpUKRDi3RxkIAKDq0Vm6pQJBJSgj5i8gKPl/ju5dHhpWf44PDxffzOGZrL9UboEU4rzTDKU+GWZTkIgiDwQz3m/yigHMEYA8IYQJxOIkECHpLhSBQhMKFQy6BBh0GJ6Asjqs18ynOvmvXdBate62jJVK2jUQIjYDWf7J/Qdtz1YtOpNVtT84+01B7LfuD7wfGKG/j+5dw7QKbWUnIABEJw8PmWESLWjUvQ1rKlPYAIgGe+uzvC4IakmaO8AhmaRrXdJz8REJKO76Q90KHp83ViBtsAXY0cdxudOeQgqUx19jpbEUBcoTMOJ+PoQZIzK98p/YbwM7ntdC2akiGQ4ds9eqkbGwCZ6YDdyuqwVpha6arPRAVA6fyJHFaVaTWoPYuOEqV4aAAtkzUNthUb3HmQgxZ3em3i6ETflirGeXZgVoqCGOJ2ZbQL+b8SXHn0AIggqskcRGG+JgBrT2vP0xeOAgEf2aZ+uEl39368O1lysGaXIPf8LQIalXPLiW/A3gKMFoF6Kd4tVoFl/7Lg+kHgB2vloPCJcgEkUq1JypEEqWcP2wax+eGpDWprtaA0ide7GkQH8/L68fRIo76bsul6f1ZfNS7H0l+2pWZo5Q1gV7oUTw+3nF9H+z8uMpaz50lNWWAEXmqJFxtth2zl7uJic39dg1ZeTyAwCngPYI8BSC211Jr+0Fwu4d0APesGeq0k/Wg/0YFon5l/0XEStbZbdmAAAAAASUVORK5CYII=" width="28" height="28" alt=""> powered by <a href="https://dikastis.blogspot.com/">https://dikastis.blogspot.com/</a></small><div class="foot"><span></span><button id="xinfo">Κλείσιμο</button></div></dialog>
+<script>
+"use strict";
+const APP_VERSION = "1.12", APP_DATE = "30.12.2026 15:18";
+/* ===== ΥΠΟΛΟΓΙΣΜΟΙ (ίδιοι με το ejoda.py) ===== */
+function r2(x) {                                   // μισό προς τα πάνω, πάνω στη δεκαδική γραφή
+  let s = String(Math.abs(x)), neg = x < 0;
+  if (s.includes("e-")) return 0;
+  if (s.includes("e")) return x;
+  let [i, d = ""] = s.split(".");
+  d = (d + "000").slice(0, Math.max(3, d.length));
+  let n = BigInt(i + d.slice(0, 2)) + (d[2] >= "5" ? 1n : 0n);
+  const v = Number(n) / 100;
+  return neg ? -v : v;
+}
+const KLIMAKA = [["0 - 200.000", "2%"], ["200.001 - 750.000", "1,5%"], ["750.001 - 1.500.000", "1%"],
+  ["1.500.001 - 3.000.000", "0,5%"], ["3.000.001 - 6.000.000", "0,3%"], ["6.000.001 - 12.000.000", "0,2%"],
+  ["12.000.001 - 25.000.000", "0,1%"], ["25.000.001 - ∞", "0,05%"]];
+const ORIO_NEO = 30000, ORIO_PALIO = 20000;        // εργατικά, άρθρο 71 ΕισΝΚΠολΔ: από 16-9-2024 / πριν
+function klimaka(d) {                              // άρθρο 63 Ν. 4194/2013
+  const b = (from, to, p) => r2(d > from ? (d > to ? (to - from) * p / 100 : (d - from) * p / 100) : 0);
+  const q = [r2(d > 200000 ? 4000 : d * 2 / 100), b(200000, 750000, 1.5), b(750000, 1500000, 1), b(1500000, 3000000, 0.5),
+    b(3000000, 6000000, 0.3), b(6000000, 12000000, 0.2), b(12000000, 25000000, 0.1),
+    r2(d > 25000000 ? (d - 25000000) * 0.05 / 100 : 0)];
+  return { q, syn: q.reduce((a, c) => a + c, 0) };
+}
+function ensimo(kat, erg = false, palio = false) {
+  const ens = erg ? r2(Math.max(0, kat * 0.004 - (palio ? ORIO_PALIO : ORIO_NEO) * 0.004)) : r2(kat * 0.008);
+  const taxdik = r2(ens * 30 / 100), xart = r2(ens * 2.4 / 100);
+  return { ens, taxdik, agog: ens + taxdik, xart, syn: ens + taxdik + xart };
+}
+/* v: dipl, anel, loipa (ενάγων) και dipl2, anel2, loipa2 (εναγόμενος) */
+function exoda(kat, anagn, pist, ens, v, ef1 = 0, ef2 = 0) {
+  const poso = kat + anagn, k = klimaka(poso);
+  const agogi = r2(pist ? k.syn * 50 / 100 : k.syn), prot = r2(agogi * 50 / 100);
+  return { kat, anagn, poso, k, agogi, prot, ens, ef1, ef2, dipl: v.dipl, anel: v.anel, loipa: v.loipa, prot2: agogi,
+    syn: Math.max(v.dipl, agogi + prot) + ens + v.anel + v.loipa + ef1,
+    syn2: Math.max(v.dipl2, agogi) + v.anel2 + v.loipa2 + ef2 };
+}
+function efesi(antik, pist, v, poso) {             // εκκαλών / εκκαλούμενος
+  const k = klimaka(antik), prot = r2(pist ? k.syn * 50 / 100 : k.syn);
+  return { antik, k, prot,
+    ekkalon: { amoivi: poso + prot, dipl: v.dipl, anel: v.anel, loipa: v.loipa, syn: Math.max(v.dipl, poso + prot) + v.anel + v.loipa },
+    ekkaloumenos: { amoivi: prot, dipl: v.dipl2, anel: v.anel2, loipa: v.loipa2, syn: Math.max(v.dipl2, prot) + v.anel2 + v.loipa2 } };
+}
+function niki(kat, anagn, x, erg, palio, ef = null) {   // έξοδα ενάγοντος σε (μερική) νίκη
+  const syn = kat + anagn, ens = Math.min(ensimo(kat, erg, palio).syn, x.ens), anel = x.anel + (ef ? ef.anel : 0);
+  if (x.poso === 0) return { syn, ens, anel, amoivi: null, amoivi_ef: null, loipa: null, telos: null };
+  const pos = syn / x.poso, meg = (dipl, pl) => dipl > pl ? dipl : r2(pos * pl);
+  const amoivi = meg(x.dipl, x.agogi + x.prot), amoivi_ef = ef ? meg(ef.dipl, ef.amoivi) : 0;
+  const loipa = r2(pos * (x.loipa + (ef ? ef.loipa : 0)));
+  return { syn, ens, anel, amoivi, amoivi_ef, loipa, telos: ens + anel + amoivi + amoivi_ef + loipa };
+}
+function ekkatharisi(a, b, mer, m1, m2) {
+  const syn = a + b;
+  if (mer === 0) return { syn, of1: null, of2: null, yp1: null, yp2: null };
+  const of1 = r2(syn * m1 / mer), of2 = r2(syn * m2 / mer);
+  return { syn, of1, of2, yp1: a - of1, yp2: b - of2 };
+}
+function parseNum(s) {
+  s = (s || "").replace(/[€\s\u00a0]/g, "");
+  if (!s) return 0;
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  else if ((s.match(/\./g) || []).length > 1) s = s.replace(/\./g, "");
+  else if (s.includes(".") && s.split(".")[1].length === 3) s = s.replace(".", "");
+  return /^[+-]?(\d+\.?\d*|\.\d+)$/.test(s) ? Number(s) : null;
+}
+function fmt(x) {
+  if (x === null || x === undefined) return "—";
+  const v = r2(x), [i, d] = Math.abs(v).toFixed(2).split(".");
+  return (v < 0 ? "-" : "") + i.replace(/\B(?=(\d{3})+$)/g, ".") + "," + d;
+}
+/* ===== ΟΘΟΝΗ ===== */
+const $ = id => document.getElementById(id);
+const PIST = "ΠΙΣΤΩΤΙΚΟΙ ΤΙΤΛΟΙ (50%): ανακοίνωση δίκης με προσεπίκληση σε παρέμβαση, ανακοπή κατά επιταγής, τριτανακοπή, ανακοπή κατά δήλωσης σε κατάσχεση, ανακοπή κατά συντηρητικού μέτρου, παρατηρήσεις ενώπιον του συμβολαιογράφου ως προς τη σύνταξη του πίνακα, ανακοπή κατά πίνακα κατάταξης";
+const items = {};                                  // αναλύσεις «Αιτία — Ποσό»
+let bad = false;
+const num = id => { const x = parseNum($(id).value); if (x === null) { bad = true; return 0; } return x; };
+const put = (id, x) => { $(id).textContent = fmt(x); };
+const red = (id, on) => $(id).classList.toggle("bad", on);
+
+const inp = (label, id, note = "") => `<div class="row"><label for="${id}">${label}</label><input id="${id}" type="text" inputmode="decimal" autocomplete="off"><span class="note" id="${id}_n">${note}</span></div>`;
+const multi = (label, id) => `<div class="row"><label for="${id}">${label}</label><input id="${id}" type="text" readonly class="multi" data-label="${label}" title="Ανάλυση ποσών"><span class="note">πατήστε για ανάλυση</span></div>`;
+const out = (label, id, cls = "") => `<div class="row ${cls}"><span class="lb" id="${id}_l">${label}</span><output id="${id}">0,00</output></div>`;
+const chk = (label, id) => `<label class="chk"><input type="checkbox" id="${id}"><span>${label}</span></label>`;
+const sec = (title, body, sub = "") => `<section><h2>${title}</h2>${sub ? `<p class="sub">${sub}</p>` : ""}${body}</section>`;
+const klim = id => `<aside><div class="klim"><b>ΑΝΑΛΥΣΗ (άρθρο 63 Ν. 4194/2013)</b><table>${KLIMAKA.map((k, i) => `<tr><td>${k[0]}</td><td>${k[1]}</td><td id="${id}_q${i}">0,00</td></tr>`).join("")}<tr class="t"><td>ΣΥΝΟΛΟ</td><td></td><td id="${id}_q">0,00</td></tr></table></div><p class="anel"><b>ΑΝΕΛΑΣΤΙΚΑ ΕΞΟΔΑ</b><br>Έξοδα που είναι απαραίτητα για τη διεξαγωγή της δίκης, όπως π.χ.: επιδόσεις, πραγματογνωμοσύνες κ.τ.λ.</p></aside>`;
+const triple = (id, n = "") => inp("ΔΙΠΛΟΤΥΠΟ / ΑΠΟΔΕΙΞΗ", id + "_dipl" + n) + multi("ΑΝΕΛΑΣΤΙΚΑ ΕΞΟΔΑ", id + "_anel" + n) + multi("ΛΟΙΠΑ ΕΞΟΔΑ", id + "_loipa" + n);
+
+function secEnsimo(id, title, label, erg) {
+  return sec(title, inp(label, id + "_kat") +
+    (erg ? chk("ΕΡΓΑΤΙΚΟ", id + "_erg") + chk("ΠΡΙΝ ΤΙΣ 16-9-2024 (όριο 20.000 €)", id + "_palio") : "") +
+    out("Ένσημο (8‰)", id + "_ens") + out("+ ΤΑΧΔΙΚ (30%)", id + "_taxdik") + out("= ΑΓΩΓΟΣΗΜΟ", id + "_agog") +
+    out("ΧΑΡΤΟΣΗΜΟ (2,4%)", id + "_xart") + out("ΣΥΝΟΛΟ ΕΝΣΗΜΟΥ", id + "_syn", "big"));
+}
+function secExoda(id, title, o = {}) {
+  let h = o.dianomi ? out("ΑΝΤΙΚΕΙΜΕΝΟ", id + "_poso") :
+    out("ΚΑΤΑΨΗΦΙΣΤΙΚΟ", id + "_kat") + inp("ΑΝΑΓΝΩΡΙΣΤΙΚΟ", id + "_anagn") + out("ΣΥΝΟΛΙΚΟ ΠΟΣΟ", id + "_poso") + chk(PIST, id + "_pist");
+  h += `<h3>ΕΝΑΓΩΝ</h3>`;
+  if (o.efesi) h += `<div class="radio" role="radiogroup" aria-label="Ιδιότητα του ενάγοντος στην έφεση"><label><input type="radio" name="${id}_role" id="${id}_ekkalon" checked> ΕΚΚΑΛΩΝ</label><label><input type="radio" name="${id}_role" id="${id}_ekkaloumenos"> ΕΚΚΑΛΟΥΜΕΝΟΣ</label></div>` + out("ΕΞΟΔΑ ΕΦΕΣΗΣ", id + "_ef1");
+  h += out("ΑΓΩΓΗ", id + "_agogi") + out("ΠΡΟΤΑΣΕΙΣ (50%)", id + "_prot") + out("ΕΝΣΗΜΟ", id + "_ens") + triple(id) + out("ΣΥΝΟΛΟ ΕΝΑΓΟΝΤΟΣ", id + "_syn", "big");
+  h += `<h3>ΕΝΑΓΟΜΕΝΟΣ${o.efesi ? ` <span class="role" id="${id}_role2"></span>` : ""}</h3>` + (o.efesi ? out("ΕΞΟΔΑ ΕΦΕΣΗΣ", id + "_ef2") : "");
+  h += out("ΠΡΟΤΑΣΕΙΣ", id + "_prot2") + triple(id, "2") + out("ΣΥΝΟΛΟ ΕΝΑΓΟΜΕΝΟΥ", id + "_syn2", "big");
+  return sec(title, `<div class="two"><div>${h}</div>${klim(id)}</div>`);
+}
+function secEfesi(id, pist) {
+  return sec("ΒΗΜΑ 1 — ΕΞΟΔΑ ΕΦΕΣΗΣ", `<div class="two"><div>` + inp("ΑΝΤΙΚΕΙΜΕΝΟ ΕΦΕΣΗΣ", id + "_antik") + (pist ? chk(PIST, id + "_pist") : "") +
+    `<h3>ΕΚΚΑΛΩΝ</h3>` + inp("ΕΦΕΣΗ", id + "_ef", "προστίθεται στις προτάσεις") + out("ΠΡΟΤΑΣΕΙΣ", id + "_prot") + triple(id) + out("ΣΥΝΟΛΟ ΕΚΚΑΛΟΥΝΤΟΣ", id + "_syn", "big") +
+    `<h3>ΕΚΚΑΛΟΥΜΕΝΟΣ</h3>` + out("ΠΡΟΤΑΣΕΙΣ", id + "_prot2") + triple(id, "2") + out("ΣΥΝΟΛΟ ΕΚΚΑΛΟΥΜΕΝΟΥ", id + "_syn2", "big") + `</div>${klim(id)}</div>`);
+}
+function secNiki(id, title, ef) {
+  return sec(title, `<h3 class="blue">ΕΠΙΔΙΚΑΣΘΕΝ</h3>` + inp("ΚΑΤΑΨΗΦΙΣΤΙΚΟ", id + "_kat") + inp("ΑΝΑΓΝΩΡΙΣΤΙΚΟ", id + "_anagn") + out("ΣΥΝΟΛΟ", id + "_syn") +
+    out("ΕΝΣΗΜΟ (επί του επιδικασθέντος)", id + "_ens") + out(`ΑΝΕΛΑΣΤΙΚΑ ΕΞΟΔΑ (ολόκληρα${ef ? ", και της έφεσης" : ""})`, id + "_anel") +
+    out("ΑΓΩΓΗ + ΠΡΟΤΑΣΕΙΣ αναλογικά, ή ΔΙΠΛΟΤΥΠΟ", id + "_amoivi") + (ef ? out("ΕΦΕΣΗ + ΠΡΟΤΑΣΕΙΣ αναλογικά, ή ΔΙΠΛΟΤΥΠΟ", id + "_amoivi_ef") : "") +
+    out(`ΛΟΙΠΑ ΕΞΟΔΑ (αναλογικά${ef ? ", και της έφεσης" : ""})`, id + "_loipa") + out("ΕΞΟΔΑ ΕΝΑΓΟΝΤΟΣ ΣΕ ΠΕΡΙΠΤΩΣΗ ΝΙΚΗΣ", id + "_telos", "big redt"),
+    "Έξοδα ενάγοντος σε περίπτωση νίκης (αναλογικά με το επιδικασθέν)");
+}
+function secEkkath(id, title) {
+  return sec(title, out("ΕΞΟΔΑ ΕΝΑΓΟΝΤΟΣ", id + "_a") + out("ΕΞΟΔΑ ΕΝΑΓΟΜΕΝΟΥ", id + "_b") + out("ΣΥΝΟΛΟ ΕΞΟΔΩΝ", id + "_syn", "big") +
+    inp("ΣΥΝΟΛΟ ΜΕΡΙΔΙΩΝ", id + "_mer") + inp("ΜΕΡΙΔΙΑ ΕΝΑΓΟΝΤΟΣ", id + "_m1") + inp("ΜΕΡΙΔΙΑ ΕΝΑΓΟΜΕΝΟΥ", id + "_m2") +
+    out("ΟΦΕΙΛΟΜΕΝΑ ΕΞΟΔΑ ΕΝΑΓΟΝΤΟΣ", id + "_of1") + out("ΟΦΕΙΛΟΜΕΝΑ ΕΞΟΔΑ ΕΝΑΓΟΜΕΝΟΥ", id + "_of2") +
+    out("ΥΠΟΛΟΙΠΟ ΕΝΑΓΟΝΤΟΣ", id + "_yp1", "big redt") + out("ΥΠΟΛΟΙΠΟ ΕΝΑΓΟΜΕΝΟΥ", id + "_yp2", "big redt"));
+}
+
+const vals = id => Object.fromEntries(["dipl", "anel", "loipa", "dipl2", "anel2", "loipa2"].map(n => [n, num(id + "_" + n)]));
+const putK = (id, k) => { k.q.forEach((v, i) => put(id + "_q" + i, v)); put(id + "_q", k.syn); };
+function doEnsimo(id, hasErg) {
+  const erg = hasErg && $(id + "_erg").checked, palio = erg && $(id + "_palio").checked;
+  if (hasErg) {
+    $(id + "_palio").disabled = !erg;
+    $(id + "_ens_l").textContent = erg ? `Ένσημο (4‰ άνω των ${palio ? "20.000" : "30.000"})` : "Ένσημο (8‰)";
+  }
+  const e = ensimo(num(id + "_kat"), erg, palio);
+  for (const n of ["ens", "taxdik", "agog", "xart", "syn"]) put(id + "_" + n, e[n]);
+  return { e, erg, palio, kat: num(id + "_kat") };
+}
+function doEfesi(id, pist) {
+  const y = efesi(num(id + "_antik"), pist && $(id + "_pist").checked, vals(id), num(id + "_ef"));
+  put(id + "_prot", y.prot); put(id + "_prot2", y.prot); put(id + "_syn", y.ekkalon.syn); put(id + "_syn2", y.ekkaloumenos.syn); putK(id, y.k);
+  return y;
+}
+function doExoda(id, s, dianomi, y = null) {
+  let ef = null, ef2 = null;
+  if (y) {
+    const ek = $(id + "_ekkalon").checked;
+    ef = ek ? y.ekkalon : y.ekkaloumenos; ef2 = ek ? y.ekkaloumenos : y.ekkalon;
+    $(id + "_role2").textContent = "(" + (ek ? "ΕΚΚΑΛΟΥΜΕΝΟΣ" : "ΕΚΚΑΛΩΝ") + ")";
+  }
+  const x = exoda(s.kat, dianomi ? 0 : num(id + "_anagn"), !dianomi && $(id + "_pist").checked, s.e.syn, vals(id), ef ? ef.syn : 0, ef2 ? ef2.syn : 0);
+  for (const n of ["poso", "agogi", "prot", "ens", "prot2", "syn", "syn2"].concat(dianomi ? [] : ["kat"], y ? ["ef1", "ef2"] : [])) put(id + "_" + n, x[n]);
+  putK(id, x.k);
+  const yperv = !!y && x.poso > y.antik + 0.005;
+  if (y) red(id + "_poso", yperv);
+  return { x, ef, warn: yperv ? [(dianomi ? "Το αντικείμενο" : "Το συνολικό ποσό") + " (βήμα 3) είναι μεγαλύτερο από το αντικείμενο της έφεσης."] : [] };
+}
+function doNiki(id, s, r) {
+  const kat = num(id + "_kat"), anagn = num(id + "_anagn"), n = niki(kat, anagn, r.x, s.erg, s.palio, r.ef);
+  const b1 = kat > r.x.kat + 0.005, b2 = anagn > r.x.anagn + 0.005, lathos = b1 || b2;
+  red(id + "_kat", b1); red(id + "_anagn", b2);
+  put(id + "_syn", n.syn);
+  for (const k of ["ens", "anel", "amoivi", "loipa"].concat(r.ef ? ["amoivi_ef"] : [])) put(id + "_" + k, lathos ? null : n[k]);
+  if (lathos) $(id + "_telos").textContent = "ΛΑΘΟΣ"; else put(id + "_telos", n.telos);
+  if (r.ef) $(id + "_amoivi_ef_l").textContent = ($("ef3_ekkalon").checked ? "ΕΦΕΣΗ + ΠΡΟΤΑΣΕΙΣ" : "ΠΡΟΤΑΣΕΙΣ ΕΦΕΣΗΣ") + " αναλογικά, ή ΔΙΠΛΟΤΥΠΟ";
+  return lathos ? [`Το επιδικασθέν ${[b1 && "καταψηφιστικό", b2 && "αναγνωριστικό"].filter(Boolean).join(" και ")} είναι μεγαλύτερο από το ποσό της αγωγής.`] : [];
+}
+function doEkkath(id, x) {
+  const mer = num(id + "_mer"), m1 = num(id + "_m1"), m2 = num(id + "_m2"), k = ekkatharisi(x.syn, x.syn2, mer, m1, m2);
+  put(id + "_a", x.syn); put(id + "_b", x.syn2);
+  for (const n of ["syn", "of1", "of2", "yp1", "yp2"]) put(id + "_" + n, k[n]);
+  const d = m1 + m2 - mer, filled = ["_mer", "_m1", "_m2"].every(n => $(id + n).value.trim());
+  const l = filled ? Math.abs(d) > 0.005 : mer > 0 && d > 0.005;
+  red(id + "_mer", l);
+  $(id + "_mer_n").textContent = l ? `⚠ άθροισμα διαδίκων: ${fmt(m1 + m2)} (διαφορά ${d > 0 ? "+" : ""}${fmt(d)})` : "";
+  $(id + "_mer_n").classList.toggle("warn", l);
+  return l ? ["Τα μερίδια ενάγοντος και εναγομένου δεν συμφωνούν με το σύνολο μεριδίων."] : [];
+}
+
+const TABS = [
+  { t: "ΔΙΚΑΣΤΙΚΑ ΕΞΟΔΑ", html: () => secEnsimo("pr1", "ΒΗΜΑ 1 — ΔΙΚΑΣΤΙΚΟ ΕΝΣΗΜΟ", "ΚΑΤΑΨΗΦΙΣΤΙΚΟ", true) + secExoda("pr2", "ΒΗΜΑ 2 — ΕΞΟΔΑ") + secNiki("pr3", "ΒΗΜΑ 3 — ΕΠΙΔΙΚΑΣΘΕΝ", false),
+    calc() { const s = doEnsimo("pr1", true), r = doExoda("pr2", s, false); return doNiki("pr3", s, r); } },
+  { t: "ΕΦΕΣΗ", html: () => secEfesi("ef1", true) + secEnsimo("ef2", "ΒΗΜΑ 2 — ΔΙΚΑΣΤΙΚΟ ΕΝΣΗΜΟ", "ΚΑΤΑΨΗΦΙΣΤΙΚΟ", true) + secExoda("ef3", "ΒΗΜΑ 3 — ΕΞΟΔΑ (με τα έξοδα της έφεσης)", { efesi: true }) + secNiki("ef4", "ΒΗΜΑ 4 — ΕΠΙΔΙΚΑΣΘΕΝ", true),
+    calc() { const y = doEfesi("ef1", true), s = doEnsimo("ef2", true), r = doExoda("ef3", s, false, y); return r.warn.concat(doNiki("ef4", s, r)); } },
+  { t: "ΔΙΑΝΟΜΗ", html: () => secEnsimo("di1", "ΒΗΜΑ 1 — ΔΙΚΑΣΤΙΚΟ ΕΝΣΗΜΟ", "ΑΝΤΙΚΕΙΜΕΝΟ", false) + secExoda("di2", "ΒΗΜΑ 2 — ΕΞΟΔΑ", { dianomi: true }) + secEkkath("di3", "ΒΗΜΑ 3 — ΕΚΚΑΘΑΡΙΣΗ"),
+    calc() { const s = doEnsimo("di1", false), r = doExoda("di2", s, true); return doEkkath("di3", r.x); } },
+  { t: "ΕΦΕΣΗ ΔΙΑΝΟΜΗΣ", html: () => secEfesi("ed1", false) + secEnsimo("ed2", "ΒΗΜΑ 2 — ΔΙΚΑΣΤΙΚΟ ΕΝΣΗΜΟ", "ΑΝΤΙΚΕΙΜΕΝΟ", false) + secExoda("ed3", "ΒΗΜΑ 3 — ΕΞΟΔΑ (με τα έξοδα της έφεσης)", { dianomi: true, efesi: true }) + secEkkath("ed4", "ΒΗΜΑ 4 — ΕΚΚΑΘΑΡΙΣΗ (με τα έξοδα της έφεσης)"),
+    calc() { const y = doEfesi("ed1", false), s = doEnsimo("ed2", false), r = doExoda("ed3", s, true, y); return r.warn.concat(doEkkath("ed4", r.x)); } }];
+let cur = 0;
+function recalc() {
+  bad = false;
+  const w = TABS[cur].calc();
+  if (bad) w.unshift("Κάποιο ποσό δεν είναι αριθμός· μετράει ως 0.");
+  $("msg").textContent = w.length ? "⚠ " + w.join("  ") : "Γράψτε τα ποσά στα λευκά πεδία· οι υπολογισμοί γίνονται αμέσως (π.χ. 12.500,50).";
+  $("msg").classList.toggle("warn", w.length > 0);
+}
+function show(i, focus) {
+  cur = i;
+  TABS.forEach((_, j) => { $("tab" + j).setAttribute("aria-selected", j === i); $("tab" + j).tabIndex = j === i ? 0 : -1; $("page" + j).hidden = j !== i; });
+  if (focus) $("tab" + i).focus();
+  recalc();
+}
+$("tabs").innerHTML = TABS.map((t, i) => `<button role="tab" id="tab${i}" aria-controls="page${i}">${t.t}</button>`).join("");
+$("pages").innerHTML = TABS.map((t, i) => `<div role="tabpanel" id="page${i}" aria-labelledby="tab${i}" hidden><div class="ptitle">ΥΠΟΛΟΓΙΣΜΟΣ ΔΙΚΑΣΤΙΚΩΝ ΕΞΟΔΩΝ — ${t.t}</div>${t.html()}</div>`).join("");
+TABS.forEach((_, i) => {
+  $("tab" + i).onclick = () => show(i);
+  $("tab" + i).onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) show((i + d + TABS.length) % TABS.length, true); };
+});
+const pages = $("pages");
+pages.addEventListener("input", recalc);
+pages.addEventListener("change", recalc);
+pages.addEventListener("focusout", e => {
+  const t = e.target;
+  if (t.matches("input[type=text]:not(.multi)") && t.value.trim()) { const x = parseNum(t.value); if (x !== null) { t.value = fmt(x); recalc(); } }
+});
+pages.addEventListener("click", e => { if (e.target.matches(".multi")) openItems(e.target); });
+pages.addEventListener("keydown", e => {
+  const t = e.target;
+  if (e.key !== "Enter" && !(e.key === " " && t.matches(".multi"))) return;
+  if (t.matches(".multi")) { e.preventDefault(); openItems(t); }
+  else if (t.matches("input[type=text]")) { const all = [...$("page" + cur).querySelectorAll("input[type=text]")]; (all[all.indexOf(t) + 1] || t).focus(); }
+});
+
+/* --- «Αιτία — Ποσό» --- */
+let target = null;
+function addRow(r = "", a = "", focus) {
+  const d = document.createElement("div");
+  d.className = "irow";
+  d.innerHTML = `<input class="ir" aria-label="Αιτία"><input class="ia" inputmode="decimal" aria-label="Ποσό"><button type="button" aria-label="Διαγραφή γραμμής">✕</button>`;
+  d.children[0].value = r; d.children[1].value = a;
+  d.children[2].onclick = () => { d.remove(); sumRows(); };
+  $("irows").append(d);
+  if (focus) d.children[0].focus();
+}
+const rowsOf = () => [...$("irows").children].map(d => ({ r: d.children[0].value.trim(), a: parseNum(d.children[1].value), el: d.children[1] }));
+function sumRows() { $("isum").textContent = fmt(rowsOf().reduce((s, x) => s + (x.a || 0), 0)); }
+function openItems(el) {
+  target = el;
+  $("ititle").textContent = el.dataset.label;
+  $("irows").innerHTML = ""; $("ierr").textContent = "";
+  (items[el.id] || []).forEach(x => addRow(x.r, fmt(x.a)));
+  addRow(); sumRows(); $("dlg").showModal(); $("irows").firstChild.children[0].focus();
+}
+$("irows").addEventListener("input", sumRows);
+$("irows").addEventListener("focusout", e => { if (e.target.matches(".ia") && e.target.value.trim()) { const x = parseNum(e.target.value); if (x !== null) e.target.value = fmt(x); } });
+$("irows").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  const d = e.target.parentElement;
+  if (e.target.matches(".ir")) d.children[1].focus();
+  else if (e.target.matches(".ia")) { if (d.nextSibling) d.nextSibling.children[0].focus(); else addRow("", "", true); }
+});
+$("iadd").onclick = () => addRow("", "", true);
+$("icancel").onclick = () => $("dlg").close();
+$("iok").onclick = () => {
+  const rs = rowsOf(), b = rs.find(x => x.a === null);
+  if (b) { $("ierr").textContent = `Το ποσό «${b.el.value}» δεν είναι αριθμός.`; b.el.focus(); return; }
+  const l = rs.filter(x => x.a || x.r).map(({ r, a }) => ({ r, a }));
+  items[target.id] = l;
+  target.value = l.length ? fmt(l.reduce((s, x) => s + x.a, 0)) : "";
+  $("dlg").close(); recalc(); target.focus();
+};
+
+/* --- κουμπιά --- */
+$("bprint").onclick = () => window.print();
+window.addEventListener("beforeprint", () => {       // στην εκτύπωση φαίνονται και οι αναλύσεις
+  document.querySelectorAll(".pitem").forEach(x => x.remove());
+  for (const [id, l] of Object.entries(items)) for (const x of [...l].reverse()) {
+    const d = document.createElement("div"); d.className = "row pitem";
+    const a = document.createElement("span"), b = document.createElement("span");
+    a.textContent = "– " + (x.r || "—"); b.textContent = fmt(x.a); d.append(a, b); $(id).parentElement.after(d);
+  }
+});
+$("bclear").onclick = () => { $("cname").textContent = TABS[cur].t; $("clr").showModal(); };
+$("cno").onclick = () => $("clr").close();
+$("cyes").onclick = () => {
+  $("page" + cur).querySelectorAll("input").forEach(e => { if (e.type === "text") { e.value = ""; delete items[e.id]; } else e.checked = e.id.endsWith("_ekkalon"); });
+  $("clr").close(); recalc();
+};
+$("binfo").onclick = () => $("info").showModal();
+$("xinfo").onclick = () => $("info").close();
+$("ver").textContent = `Έκδοση ${APP_VERSION} · Τελευταία ενημέρωση: ${APP_DATE}`;
+show(0);
+</script>
+</body>
+</html>
