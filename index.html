@@ -120,6 +120,9 @@ body.dark .mynote .mh b { color:#e0c060; }
 #instdlg .note { margin-top:12px; font-size:13px; color:var(--muted); }
 #instdlg .first { order:-1; }
 body.dark #instdlg h3, body.dark #infodlg h3 { color:#ff6b6b; }
+#home .box a.pdfl { display:block; margin-top:14px; padding:9px; border:1px solid var(--line); border-radius:5px; color:#1f3c88; font-weight:700; font-size:14px; text-decoration:none; }
+#home .box a.pdfl:hover { background:rgba(31,60,136,.08); }
+body.dark #home .box a.pdfl { color:#8ab4f8; }
 #home .ad { order:-1; flex:0 0 230px; background:var(--card); border:1px solid var(--line); border-radius:6px; padding:16px; text-align:center; }
 #home .ad a { display:block; text-decoration:none; color:inherit; }
 #home .ad img { width:150px; height:150px; display:block; margin:4px auto 10px; border:1px solid #999; }
@@ -478,7 +481,8 @@ function home() {
      + '<a class="dlbig" style="margin-top:10px" href="' + $("dl").href + '">⬇ Λήψη POLYKODIKAS.exe</a></div><hr>'
      + '<a class="yt" href="https://youtu.be/kgv4dY5BuyI" target="_blank" rel="noopener">'
      + '<svg width="68" height="48" viewBox="0 0 68 48" aria-hidden="true"><rect width="68" height="48" rx="12" fill="#ff0000"/><path d="M27 14 L47 24 L27 34 Z" fill="#fff"/></svg>'
-     + '<span>ΜΕΤΑΒΑΣΗ ΣΕ ΟΔΗΓΙΕΣ</span></a></div>';
+     + '<span>ΜΕΤΑΒΑΣΗ ΣΕ ΟΔΗΓΙΕΣ</span></a>'
+     + '<a class="pdfl" href="POLYKODIKAS_odigies.pdf" target="_blank" rel="noopener">📄 ΟΔΗΓΙΕΣ ΧΡΗΣΗΣ (PDF)</a></div>';
   h += '</div>';
   $("view").innerHTML = h; $("view").scrollTop = 0; window.scrollTo(0, 0);
   homeFill();
