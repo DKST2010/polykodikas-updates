@@ -1,7 +1,7 @@
 // ΠΟΛΥΚΩΔΙΚΑΣ — λειτουργία χωρίς internet (service worker).
 // Η σελίδα (index.html) και οι νόμοι (site.json): πρώτα από το internet, αλλιώς τα αποθηκευμένα.
 // Συνημμένα (att/…) και εικονίδια: από την αποθήκευση, αλλιώς από το internet.
-const CORE = "pk-core-v1";
+const CORE = "pk-core-v2";
 const ATT = "pk-att";
 const CORE_FILES = ["./", "index.html", "site.json", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
@@ -34,8 +34,10 @@ self.addEventListener("fetch", e => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;            // GitHub (exe) κ.λπ.: κανονικά
-  if (req.mode === "navigate") { e.respondWith(networkFirst(new Request(url.origin + "/index.html"), "index.html")); return; }
   const k = key(url);
+  // άνοιγμα της ίδιας της εφαρμογής (/ ή /index.html)· άλλα αρχεία (π.χ. PDF οδηγιών) ανοίγουν κανονικά
+  if (req.mode === "navigate" && k === "index.html") { e.respondWith(networkFirst(new Request(url.origin + "/index.html"), "index.html")); return; }
+  if (req.mode === "navigate" && url.pathname.indexOf("/att/") < 0) { e.respondWith(networkFirst(req, k)); return; }
   if (k === "index.html" || k === "site.json") { e.respondWith(networkFirst(req, k)); return; }
   if (url.pathname.indexOf("/att/") >= 0) {
     e.respondWith(caches.open(ATT).then(c => c.match(req).then(hit => hit || fetch(req).then(r => {
