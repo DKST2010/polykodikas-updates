@@ -72,16 +72,21 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 #info hr{height:9px;background:#000;border:0;margin:22px 0 6px}
 #info small{color:#444;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ptitle{display:none}
+#pdf{display:flex;align-items:center;gap:10px;align-self:flex-end;margin:12px max(14px,calc((100vw - 1012px)/2)) 0;padding:7px 14px;background:var(--card);border:1px solid var(--line);border-radius:6px;color:var(--red);font-weight:700;font-size:14px;line-height:1.25;text-decoration:none}
+#pdf svg{width:26px;height:32px;flex:none}
+#pdf:hover{background:#fff}
+@media(min-width:1400px){#pdf{position:fixed;top:50%;right:calc((100vw - 1040px)/4 - 75px);width:150px;margin:0;padding:18px 10px;flex-direction:column;text-align:center;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.15)}#pdf svg{width:62px;height:76px}}
 @media(max-width:860px){.two{grid-template-columns:1fr;gap:16px}}
 @media(max-width:480px){main{padding:10px 8px}section{padding:12px}.row{grid-template-columns:minmax(0,1fr) 132px}.row label,.row .lb{font-size:14px}#tabs{padding:6px 8px 0}#tabs button{padding:8px 9px;font-size:13px;flex:1 1 auto;justify-content:center}.row input{font-size:16px}.irow{grid-template-columns:minmax(0,1fr) 104px 38px}}
-@media print{:focus-visible{outline:0}.klim{font-size:10px}.klim td{white-space:nowrap}body{background:#fff;font-size:12px;display:block}header,#tabs,#msg,footer,.note:not(.warn),.anel,dialog{display:none!important}main{max-width:none;padding:0}.ptitle{display:block;color:var(--blue);font-weight:700;font-size:16px;margin-bottom:8px}section{background:#fff;border:0;border-top:1px solid #999;border-radius:0;padding:8px 0;margin:0}.row{margin:0}.row input,.row output{height:auto;padding:1px 4px;border:0;background:none;line-height:1.4;font-size:13px}.row .bad{color:var(--bad);background:none}.two{grid-template-columns:minmax(0,1fr) 230px}.chk{font-size:11px;margin:3px 0}.pitem{color:#555;font-size:12px}.pitem span:first-child{padding-left:16px}.pitem span+span{text-align:right;padding-right:4px}h2{font-size:14px;margin:0 0 4px}h3{font-size:13px;margin:6px 0 2px}}
+@media print{:focus-visible{outline:0}.klim{font-size:10px}.klim td{white-space:nowrap}body{background:#fff;font-size:12px;display:block}header,#tabs,#pdf,#msg,footer,.note:not(.warn),.anel,dialog{display:none!important}main{max-width:none;padding:0}.ptitle{display:block;color:var(--blue);font-weight:700;font-size:16px;margin-bottom:8px}section{background:#fff;border:0;border-top:1px solid #999;border-radius:0;padding:8px 0;margin:0}.row{margin:0}.row input,.row output{height:auto;padding:1px 4px;border:0;background:none;line-height:1.4;font-size:13px}.row .bad{color:var(--bad);background:none}.two{grid-template-columns:minmax(0,1fr) 230px}.chk{font-size:11px;margin:3px 0}.pitem{color:#555;font-size:12px}.pitem span:first-child{padding-left:16px}.pitem span+span{text-align:right;padding-right:4px}h2{font-size:14px;margin:0 0 4px}h3{font-size:13px;margin:6px 0 2px}}
 @media screen{.pitem{display:none}}
 </style>
 </head>
 <body>
 <header><div class="ic" aria-hidden="true">⚖</div><h1>ΥΠΟΛΟΓΙΣΜΟΣ ΔΙΚΑΣΤΙΚΩΝ ΕΞΟΔΩΝ</h1>
-<div class="bar"><a class="btn" href="./">🏠 ΠΟΛΥΚΩΔΙΚΑΣ</a><button id="bprint">🖨 Εκτύπωση</button><button id="bclear">✕ Καθαρισμός</button><a class="btn" href="EXODA_odigies.pdf" target="_blank" rel="noopener">📄 Οδηγίες (PDF)</a><button id="binfo">ℹ Πληροφορίες</button></div></header>
+<div class="bar"><a class="btn" href="./">🏠 ΠΟΛΥΚΩΔΙΚΑΣ</a><button id="bprint">🖨 Εκτύπωση</button><button id="bclear">✕ Καθαρισμός</button><button id="binfo">ℹ Πληροφορίες</button></div></header>
 <div id="tabs" role="tablist" aria-label="Είδος υπολογισμού"></div>
+<a id="pdf" href="EXODA_odigies.pdf" target="_blank" rel="noopener" title="Οδηγίες χρήσης σε PDF"><svg width="46" height="56" viewBox="0 0 46 56" aria-hidden="true"><path d="M4 2h26l12 12v38a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#fff" stroke="#c00000" stroke-width="2.5"/><path d="M30 2v12h12" fill="#f5d0d0" stroke="#c00000" stroke-width="2.5"/><rect x="0" y="30" width="40" height="16" rx="2" fill="#c00000"/><text x="20" y="42.5" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">PDF</text></svg><span>ΟΔΗΓΙΕΣ ΧΡΗΣΗΣ</span></a>
 <main id="pages"><noscript>Για τον υπολογισμό χρειάζεται να είναι ενεργοποιημένη η JavaScript.</noscript></main>
 <div id="msg" role="status"></div>
 <footer>© Ιωάννης Χήνος · Επικοινωνία: <a href="mailto:info@polykodikas.gr">✉ info@polykodikas.gr</a><small>Τα ποσά που γράφετε μένουν στη συσκευή σας· δεν αποθηκεύονται και δεν στέλνονται πουθενά.</small></footer>
@@ -90,7 +95,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <dialog id="info" aria-label="Πληροφορίες"><p>© ΙΩΑΝΝΗΣ ΧΗΝΟΣ<br>Εφέτης</p><p>Επικοινωνία<br><a href="mailto:info@polykodikas.gr">info@polykodikas.gr</a></p><p>ΙΣΤΟΤΟΠΟΣ<br><a href="https://www.polykodikas.gr">www.polykodikas.gr</a></p><hr><small id="ver"></small><small><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAACVElEQVQozzWQsUtbURTGf4Z7a7wE8iIhSDFDgggtjZCKkIBLaIuLQ12UDoUWaRcHl/wFBReHLqVQ6GLpUKRDi3RxkIAKDq0Vm6pQJBJSgj5i8gKPl/ju5dHhpWf44PDxffzOGZrL9UboEU4rzTDKU+GWZTkIgiDwQz3m/yigHMEYA8IYQJxOIkECHpLhSBQhMKFQy6BBh0GJ6Asjqs18ynOvmvXdBate62jJVK2jUQIjYDWf7J/Qdtz1YtOpNVtT84+01B7LfuD7wfGKG/j+5dw7QKbWUnIABEJw8PmWESLWjUvQ1rKlPYAIgGe+uzvC4IakmaO8AhmaRrXdJz8REJKO76Q90KHp83ViBtsAXY0cdxudOeQgqUx19jpbEUBcoTMOJ+PoQZIzK98p/YbwM7ntdC2akiGQ4ds9eqkbGwCZ6YDdyuqwVpha6arPRAVA6fyJHFaVaTWoPYuOEqV4aAAtkzUNthUb3HmQgxZ3em3i6ETflirGeXZgVoqCGOJ2ZbQL+b8SXHn0AIggqskcRGG+JgBrT2vP0xeOAgEf2aZ+uEl39368O1lysGaXIPf8LQIalXPLiW/A3gKMFoF6Kd4tVoFl/7Lg+kHgB2vloPCJcgEkUq1JypEEqWcP2wax+eGpDWprtaA0ide7GkQH8/L68fRIo76bsul6f1ZfNS7H0l+2pWZo5Q1gV7oUTw+3nF9H+z8uMpaz50lNWWAEXmqJFxtth2zl7uJic39dg1ZeTyAwCngPYI8BSC211Jr+0Fwu4d0APesGeq0k/Wg/0YFon5l/0XEStbZbdmAAAAAASUVORK5CYII=" width="28" height="28" alt=""> powered by <a href="https://dikastis.blogspot.com/">https://dikastis.blogspot.com/</a></small><div class="foot"><span></span><button id="xinfo">Κλείσιμο</button></div></dialog>
 <script>
 "use strict";
-const APP_VERSION = "1.12", APP_DATE = "30.12.2026 15:38";
+const APP_VERSION = "1.12", APP_DATE = "30.12.2026 15:47";
 /* ===== ΥΠΟΛΟΓΙΣΜΟΙ (ίδιοι με το ejoda.py) ===== */
 function r2(x) {                                   // μισό προς τα πάνω, πάνω στη δεκαδική γραφή
   let s = String(Math.abs(x)), neg = x < 0;
