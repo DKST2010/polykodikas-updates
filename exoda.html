@@ -28,6 +28,8 @@ section{background:var(--card);border:1px solid var(--line);border-radius:5px;pa
 h2{color:var(--red);font-size:18px;margin:0 0 10px}
 h3{color:var(--red);font-size:16px;margin:16px 0 6px}
 h3.blue{color:var(--blue);margin-top:4px}
+.metaex{background:var(--blue);color:#fff;font-weight:700;font-size:18px;line-height:1.35;text-align:center;border-radius:5px;padding:12px 16px;margin:22px 0 14px}
+.metaex span{display:block;font-size:15px}
 .role{color:#111;font-size:14px}
 .sub{color:#555;font-style:italic;font-size:14px;margin:-4px 0 8px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px}
@@ -78,7 +80,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 @media(min-width:1400px){#pdf{position:fixed;top:50%;right:calc((100vw - 1040px)/4 - 75px);width:150px;margin:0;padding:18px 10px;flex-direction:column;text-align:center;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.15)}#pdf svg{width:62px;height:76px}}
 @media(max-width:860px){.two{grid-template-columns:1fr;gap:16px}}
 @media(max-width:480px){main{padding:10px 8px}section{padding:12px}.row{grid-template-columns:minmax(0,1fr) 132px}.row label,.row .lb{font-size:14px}#tabs{padding:6px 8px 0}#tabs button{padding:8px 9px;font-size:13px;flex:1 1 auto;justify-content:center}.row input{font-size:16px}.irow{grid-template-columns:minmax(0,1fr) 104px 38px}}
-@media print{:focus-visible{outline:0}.klim{font-size:10px}.klim td{white-space:nowrap}body{background:#fff;font-size:12px;display:block}header,#tabs,#pdf,#msg,footer,.note:not(.warn),.anel,dialog{display:none!important}main{max-width:none;padding:0}.ptitle{display:block;color:var(--blue);font-weight:700;font-size:16px;margin-bottom:8px}section{background:#fff;border:0;border-top:1px solid #999;border-radius:0;padding:8px 0;margin:0}.row{margin:0}.row input,.row output{height:auto;padding:1px 4px;border:0;background:none;line-height:1.4;font-size:13px}.row .bad{color:var(--bad);background:none}.two{grid-template-columns:minmax(0,1fr) 230px}.chk{font-size:11px;margin:3px 0}.pitem{color:#555;font-size:12px}.pitem span:first-child{padding-left:16px}.pitem span+span{text-align:right;padding-right:4px}h2{font-size:14px;margin:0 0 4px}h3{font-size:13px;margin:6px 0 2px}}
+@media print{:focus-visible{outline:0}.klim{font-size:10px}.klim td{white-space:nowrap}body{background:#fff;font-size:12px;display:block}header,#tabs,#pdf,#msg,footer,.note:not(.warn),.anel,dialog{display:none!important}main{max-width:none;padding:0}.ptitle{display:block;color:var(--blue);font-weight:700;font-size:16px;margin-bottom:8px}.metaex{background:none;color:var(--blue);border:1px solid var(--blue);font-size:13px;padding:4px;margin:8px 0;break-after:avoid}.metaex span{font-size:12px}section{background:#fff;border:0;border-top:1px solid #999;border-radius:0;padding:8px 0;margin:0}.row{margin:0}.row input,.row output{height:auto;padding:1px 4px;border:0;background:none;line-height:1.4;font-size:13px}.row .bad{color:var(--bad);background:none}.two{grid-template-columns:minmax(0,1fr) 230px}.chk{font-size:11px;margin:3px 0}.pitem{color:#555;font-size:12px}.pitem span:first-child{padding-left:16px}.pitem span+span{text-align:right;padding-right:4px}h2{font-size:14px;margin:0 0 4px}h3{font-size:13px;margin:6px 0 2px}}
 @media screen{.pitem{display:none}}
 </style>
 </head>
@@ -95,7 +97,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <dialog id="info" aria-label="Πληροφορίες"><p>© ΙΩΑΝΝΗΣ ΧΗΝΟΣ<br>Εφέτης</p><p>Επικοινωνία<br><a href="mailto:info@polykodikas.gr">info@polykodikas.gr</a></p><p>ΙΣΤΟΤΟΠΟΣ<br><a href="https://www.polykodikas.gr">www.polykodikas.gr</a></p><hr><small id="ver"></small><small><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAAAAABXZoBIAAACVElEQVQozzWQsUtbURTGf4Z7a7wE8iIhSDFDgggtjZCKkIBLaIuLQ12UDoUWaRcHl/wFBReHLqVQ6GLpUKRDi3RxkIAKDq0Vm6pQJBJSgj5i8gKPl/ju5dHhpWf44PDxffzOGZrL9UboEU4rzTDKU+GWZTkIgiDwQz3m/yigHMEYA8IYQJxOIkECHpLhSBQhMKFQy6BBh0GJ6Asjqs18ynOvmvXdBate62jJVK2jUQIjYDWf7J/Qdtz1YtOpNVtT84+01B7LfuD7wfGKG/j+5dw7QKbWUnIABEJw8PmWESLWjUvQ1rKlPYAIgGe+uzvC4IakmaO8AhmaRrXdJz8REJKO76Q90KHp83ViBtsAXY0cdxudOeQgqUx19jpbEUBcoTMOJ+PoQZIzK98p/YbwM7ntdC2akiGQ4ds9eqkbGwCZ6YDdyuqwVpha6arPRAVA6fyJHFaVaTWoPYuOEqV4aAAtkzUNthUb3HmQgxZ3em3i6ETflirGeXZgVoqCGOJ2ZbQL+b8SXHn0AIggqskcRGG+JgBrT2vP0xeOAgEf2aZ+uEl39368O1lysGaXIPf8LQIalXPLiW/A3gKMFoF6Kd4tVoFl/7Lg+kHgB2vloPCJcgEkUq1JypEEqWcP2wax+eGpDWprtaA0ide7GkQH8/L68fRIo76bsul6f1ZfNS7H0l+2pWZo5Q1gV7oUTw+3nF9H+z8uMpaz50lNWWAEXmqJFxtth2zl7uJic39dg1ZeTyAwCngPYI8BSC211Jr+0Fwu4d0APesGeq0k/Wg/0YFon5l/0XEStbZbdmAAAAAASUVORK5CYII=" width="28" height="28" alt=""> powered by <a href="https://dikastis.blogspot.com/">https://dikastis.blogspot.com/</a></small><div class="foot"><span></span><button id="xinfo">Κλείσιμο</button></div></dialog>
 <script>
 "use strict";
-const APP_VERSION = "1.12", APP_DATE = "30.12.2026 15:47";
+const APP_VERSION = "1.14", APP_DATE = "01.01.2027 10:26";
 /* ===== ΥΠΟΛΟΓΙΣΜΟΙ (ίδιοι με το ejoda.py) ===== */
 function r2(x) {                                   // μισό προς τα πάνω, πάνω στη δεκαδική γραφή
   let s = String(Math.abs(x)), neg = x < 0;
@@ -269,14 +271,15 @@ function doEkkath(id, x) {
   return l ? ["Τα μερίδια ενάγοντος και εναγομένου δεν συμφωνούν με το σύνολο μεριδίων."] : [];
 }
 
+const METAEX = `<div class="metaex" role="heading" aria-level="2">ΕΞΟΔΑ ΜΕΤΑ ΤΗΝ ΕΞΑΦΑΝΙΣΗ ΤΗΣ ΑΠΟΦΑΣΗΣ<span>(ΕΞΟΔΑ ΕΚΔΙΚΑΣΗΣ ΤΗΣ ΑΓΩΓΗΣ)</span></div>`;
 const TABS = [
   { t: "ΔΙΚΑΣΤΙΚΑ ΕΞΟΔΑ", html: () => secEnsimo("pr1", "ΒΗΜΑ 1 — ΔΙΚΑΣΤΙΚΟ ΕΝΣΗΜΟ", "ΚΑΤΑΨΗΦΙΣΤΙΚΟ", true) + secExoda("pr2", "ΒΗΜΑ 2 — ΕΞΟΔΑ") + secNiki("pr3", "ΒΗΜΑ 3 — ΕΠΙΔΙΚΑΣΘΕΝ", false),
     calc() { const s = doEnsimo("pr1", true), r = doExoda("pr2", s, false); return doNiki("pr3", s, r); } },
-  { t: "ΕΦΕΣΗ", html: () => secEfesi("ef1", true) + secEnsimo("ef2", "ΒΗΜΑ 2 — ΔΙΚΑΣΤΙΚΟ ΕΝΣΗΜΟ", "ΚΑΤΑΨΗΦΙΣΤΙΚΟ", true) + secExoda("ef3", "ΒΗΜΑ 3 — ΕΞΟΔΑ (με τα έξοδα της έφεσης)", { efesi: true }) + secNiki("ef4", "ΒΗΜΑ 4 — ΕΠΙΔΙΚΑΣΘΕΝ", true),
+  { t: "ΕΦΕΣΗ", html: () => secEfesi("ef1", true) + METAEX + secEnsimo("ef2", "ΒΗΜΑ 2 — ΔΙΚΑΣΤΙΚΟ ΕΝΣΗΜΟ", "ΚΑΤΑΨΗΦΙΣΤΙΚΟ", true) + secExoda("ef3", "ΒΗΜΑ 3 — ΕΞΟΔΑ (με τα έξοδα της έφεσης)", { efesi: true }) + secNiki("ef4", "ΒΗΜΑ 4 — ΕΠΙΔΙΚΑΣΘΕΝ", true),
     calc() { const y = doEfesi("ef1", true), s = doEnsimo("ef2", true), r = doExoda("ef3", s, false, y); return r.warn.concat(doNiki("ef4", s, r)); } },
   { t: "ΔΙΑΝΟΜΗ", html: () => secEnsimo("di1", "ΒΗΜΑ 1 — ΔΙΚΑΣΤΙΚΟ ΕΝΣΗΜΟ", "ΑΝΤΙΚΕΙΜΕΝΟ", false) + secExoda("di2", "ΒΗΜΑ 2 — ΕΞΟΔΑ", { dianomi: true }) + secEkkath("di3", "ΒΗΜΑ 3 — ΕΚΚΑΘΑΡΙΣΗ"),
     calc() { const s = doEnsimo("di1", false), r = doExoda("di2", s, true); return doEkkath("di3", r.x); } },
-  { t: "ΕΦΕΣΗ ΔΙΑΝΟΜΗΣ", html: () => secEfesi("ed1", false) + secEnsimo("ed2", "ΒΗΜΑ 2 — ΔΙΚΑΣΤΙΚΟ ΕΝΣΗΜΟ", "ΑΝΤΙΚΕΙΜΕΝΟ", false) + secExoda("ed3", "ΒΗΜΑ 3 — ΕΞΟΔΑ (με τα έξοδα της έφεσης)", { dianomi: true, efesi: true }) + secEkkath("ed4", "ΒΗΜΑ 4 — ΕΚΚΑΘΑΡΙΣΗ (με τα έξοδα της έφεσης)"),
+  { t: "ΕΦΕΣΗ ΔΙΑΝΟΜΗΣ", html: () => secEfesi("ed1", false) + METAEX + secEnsimo("ed2", "ΒΗΜΑ 2 — ΔΙΚΑΣΤΙΚΟ ΕΝΣΗΜΟ", "ΑΝΤΙΚΕΙΜΕΝΟ", false) + secExoda("ed3", "ΒΗΜΑ 3 — ΕΞΟΔΑ (με τα έξοδα της έφεσης)", { dianomi: true, efesi: true }) + secEkkath("ed4", "ΒΗΜΑ 4 — ΕΚΚΑΘΑΡΙΣΗ (με τα έξοδα της έφεσης)"),
     calc() { const y = doEfesi("ed1", false), s = doEnsimo("ed2", false), r = doExoda("ed3", s, true, y); return r.warn.concat(doEkkath("ed4", r.x)); } }];
 let cur = 0;
 function recalc() {
