@@ -60,6 +60,7 @@ body.dark #infodlg .w .ver { border-top-color:#888; }
 .artfoot { margin-top:22px; padding-top:8px; border-top:1px solid #d5d9e3; text-align:center; font-size:13px; color:#555; }
 .artfoot a { color:#1f3a8a; text-decoration:none; font-weight:600; }
 .nohist { margin-top:16px; color:#7030A0; font-style:italic; }
+.histlink { margin-top:16px; } .histlink a { color:#C00000; text-decoration:underline; cursor:pointer; }
 .bar input { background:var(--field); color:inherit; font:inherit; font-size:14px; padding:6px 10px; border:1px solid #bfc5d2; border-radius:4px; min-width:160px; flex:1; max-width:420px; }
 @media (max-width: 1750px) { #ub .lg, #ib .lg, #bmb .lg, #nb .lg { display:none; } }
 .bar .lawname { font-weight:700; color:var(--blue); margin-right:6px; max-width:240px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -206,7 +207,7 @@ body.dark #art .pubnote, body.dark #home .box .offnote, body.dark #home .offline
 body.dark #art .pubnote b { color:#7bc47f; }
 body.dark #art mark { background:#2f8f4f; color:#fff; }
 body.dark .artfoot { color:#a0a0a0; border-top-color:#333; }
-body.dark .nohist { color:#c79bf0; }
+body.dark .nohist { color:#c79bf0; } body.dark .histlink a { color:#ff7b7b; }
 body.dark #results .rx { color:#ccc; }
 body.dark #results div { border-bottom-color:#262626; }
 body.dark #home .box a.yt { color:#ff6b6b; }
@@ -305,7 +306,7 @@ body.dark footer a { color:#fff; }
   <button id="bmb" onclick="bmMenu(event)" title="Σελιδοδείκτες" disabled>🔖<span class="lg"> Σελιδοδείκτες</span></button>
   <span class="grp" id="fzg"><button onclick="fz(-1)" title="Μικρότερα γράμματα">A−</button><button onclick="fz(1)" title="Μεγαλύτερα γράμματα">A+</button></span>
   <button id="fsb" onclick="fullScr()" title="Πλήρης οθόνη">⛶</button>
-  <button id="ub" onclick="checkUpdate(true)" title="Έλεγχος για ενημερώσεις">⟳<span class="lg"> Ενημερώσεις</span></button>
+  <button id="ub" onclick="checkUpdate(true)" title="Έλεγχος για ενημερώσεις">ΕΝΗΜΕΡΩΣΗ</button>
   <button id="nb" onclick="bkMenu(event)" title="Οι σημειώσεις μου: εξαγωγή / εισαγωγή">💾<span class="lg"> Οι σημειώσεις μου</span></button>
   <button id="ib" onclick="showInfo()" title="Πληροφορίες">ℹ<span class="lg"> Πληροφορίες</span></button>
 </div>
@@ -562,6 +563,7 @@ function show(i) {
   if (!a) { $("view").innerHTML = ""; return; }
   let h = '<div class="artrow' + (/<table/.test(a.h + (HIST ? (a.x || "") : "")) ? ' wide' : '') + '"><div id="art">' + (a.sec ? '<div class="sec">' + esc(a.sec) + '</div>' : '') + a.h;
   if (HIST) h += a.x ? a.x : '<div class="nohist">Το άρθρο δεν έχει προηγούμενες μορφές.</div>';
+  else if (a.x) h += '<div class="histlink"><a href="#" onclick="toggleHist();return false;">▶ Υπάρχουν προηγούμενες μορφές — πατήστε εδώ ή το κουμπί «Ιστορικό»</a></div>';
   if (a.note) h += '<div class="pubnote"><b>Σημείωση</b>' + a.note + '</div>';
   if (a.att && a.att.length) h += attHtml(a.att);
   h += '<div class="artfoot"><a href="https://www.polykodikas.gr">www.polykodikas.gr</a> &nbsp;·&nbsp; ΠΟΛΥΚΩΔΙΚΑΣ - ΣΥΛΛΟΓΗ ΝΟΜΩΝ &nbsp;·&nbsp; Ιωάννης Χήνος</div>';
